@@ -1,0 +1,92 @@
+import type { Accent } from "@/app/data/projects";
+
+export type Experience = {
+  role: string;
+  company: string;
+  logo: string;
+  initials: string;
+  accent: Accent;
+  tag: string;
+  place: string;
+  period: string;
+  points: string[];
+};
+
+export const experience: Experience[] = [
+  {
+    role: "Fullstack Web Developer",
+    company: "Mediatechindo",
+    logo: "/logos/mediatechindo.png",
+    initials: "M",
+    accent: "teal",
+    tag: "Full-time",
+    place: "Yogyakarta",
+    period: "Jun 2022 - Present",
+    points: [
+      "Ship production apps across ERP, HR, marketplace, and supply-chain domains, both backend and frontend.",
+      "Design REST APIs in Laravel with standardized responses, auth, and error handling, including APIs for mobile apps.",
+      "Backend lead on key projects: coding standards, PR reviews, database schema ownership.",
+      "Own production infra on self-managed VPS with Docker, Compose, and Traefik (PostgreSQL, Redis, MinIO).",
+      "Integrate payment gateways (Stripe, PayPal), Firebase, and real-time features over WebSockets.",
+    ],
+  },
+  {
+    role: "Backend Developer",
+    company: "Paketur",
+    logo: "/logos/paketur.png",
+    initials: "P",
+    accent: "green",
+    tag: "Remote",
+    place: "Remote",
+    period: "Mar 2025 - Oct 2025",
+    points: [
+      "Built and maintained the backend API for Paketur, a tour marketplace connecting travelers with tour agencies.",
+      "Implemented core flows: tour creation and listing, booking, and in-app payment integration.",
+      "Worked remotely with the product engineering team in an early-stage startup environment.",
+    ],
+  },
+  {
+    role: "Fullstack Web Developer",
+    company: "Geek Garden Software House",
+    logo: "/logos/geekgarden.png",
+    initials: "GG",
+    accent: "purple",
+    tag: "Full-time",
+    place: "Yogyakarta",
+    period: "Apr 2020 - Mar 2022",
+    points: [
+      "Built fullstack solutions with PHP (Laravel & CodeIgniter) across ERP, POS, and trading systems.",
+      "Built REST API backends with Java Spring Boot for scalable client-server communication.",
+      "Defined database and system-flow standards with system analysts.",
+      "Juggled multiple concurrent projects and delivered on deadline.",
+    ],
+  },
+  {
+    role: "Web Developer (Intern)",
+    company: "Techno Medicalogy",
+    logo: "/logos/medicalogy.png",
+    initials: "TM",
+    accent: "orange",
+    tag: "Internship",
+    place: "Yogyakarta",
+    period: "Oct 2019 - Jan 2020",
+    points: [
+      "Built a web-based HR management system with Laravel and jQuery.",
+      "Earned the highest internship score for performance.",
+    ],
+  },
+  {
+    role: "Web Development Lab Assistant",
+    company: "Universitas AMIKOM Yogyakarta",
+    logo: "/logos/amikom.png",
+    initials: "A",
+    accent: "blue",
+    tag: "Part-time",
+    place: "Yogyakarta",
+    period: "Feb 2019 - Jun 2019",
+    points: [
+      "Guided students through HTML, CSS, and JavaScript labs.",
+      "Evaluated final projects and led a team of lab assistants.",
+    ],
+  },
+];

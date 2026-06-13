@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
+/* Class-based dark mode (toggled on <html>), not prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ----------------------------------------------------------------
+   Design tokens. Structural theme: Rosé Pine (Dawn / Moon). Muted rose
+   & iris on a soft base, with playful pastel accents kept shared.
+   See COLOR-THEMES.md to switch themes.
+----------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Rosé Pine Dawn */
+  --bg: #faf4ed;
+  --bg-soft: #fffaf3;
+  --ink: #575279; /* plum: headings & strong accents */
+  --ink-soft: #907aa9; /* iris: links & hover */
+  --text: #575279;
+  --text-muted: #797593;
+  --card: #fffaf3;
+  --card-border: #00000010;
+
+  /* per-project accent palette (tuned to the Rosé Pine family) */
+  --accent-purple: #c4a7e7; /* iris */
+  --accent-teal: #9ccfd8; /* foam */
+  --accent-orange: #f6c177; /* gold */
+  --accent-blue: #a3c7e7; /* soft sky blue, kept in the pastel range so dark text reads */
+  --accent-pink: #ebbcba; /* rose */
+  --accent-green: #a6c9b0; /* soft sage */
+  --accent-yellow: #ead8a6; /* pale gold */
+}
+
+/* Dark mode: Rosé Pine. Deep iris-black canvas, rose ink. */
+.dark {
+  --bg: #191724;
+  --bg-soft: #1f1d2e;
+  --ink: #ebbcba; /* rose */
+  --ink-soft: #f2c1c0;
+  --text: #e0def4;
+  --text-muted: #908caa;
+  --card: #26233a;
+  --card-border: #ffffff12;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-card: var(--card);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-green: var(--accent-green);
+  --color-accent-yellow: var(--accent-yellow);
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+
+  --radius-card: 20px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft rose/iris/gold mesh that sits behind the top of every page */
+.bg-mesh {
+  background-image:
+    radial-gradient(60% 50% at 20% 0%, #ebbcba66 0%, transparent 60%),
+    radial-gradient(50% 45% at 85% 5%, #c4a7e766 0%, transparent 55%),
+    radial-gradient(70% 40% at 50% 0%, #f6c17744 0%, transparent 70%);
+}
+
+/* Dark variant: a faint rose/iris haze over the deep Rosé Pine canvas */
+.dark .bg-mesh {
+  background-image:
+    radial-gradient(60% 50% at 20% 0%, #ebbcba33 0%, transparent 60%),
+    radial-gradient(50% 45% at 85% 5%, #c4a7e733 0%, transparent 55%),
+    radial-gradient(70% 45% at 50% 0%, #31748f44 0%, transparent 72%);
+}
+
+/* Display headings: Space Grotesk, a geometric grotesk.
+   Tight tracking for a precise, engineered feel. */
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* ERD relation flow: a dash travels along each line while a card is hovered. */
+@keyframes erd-flow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.erd-flow-line {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.group:hover .erd-flow-line {
+  opacity: 1;
+  animation: erd-flow 1.3s linear infinite;
+}
+
+/* Tech-stack marquee: a monochrome ticker that scrolls on a loop (the track is
+   duplicated, so -50% lands exactly on a repeat). Pauses on hover. */
+@keyframes tech-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-marquee {
+  animation: tech-marquee 36s linear infinite;
+}
+
+/* second row runs the same loop the other way */
+.tech-marquee--reverse {
+  animation-direction: reverse;
+}
+
+.tech-marquee-mask:hover .tech-marquee {
+  animation-play-state: paused;
+}
+
+.tech-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
