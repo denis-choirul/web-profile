@@ -100,7 +100,6 @@ const bio: {
   href?: string;
   external?: boolean;
 }[] = [
-  { label: "Role", value: site.role },
   { label: "Based in", value: site.location },
   { label: "Languages", value: site.languages },
   { label: "Available", value: "Open to remote" },
