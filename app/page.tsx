@@ -21,7 +21,7 @@ const services: (Service & { span: string })[] = [
     blurb:
       "REST APIs, auth, and business logic built to last, mostly in Laravel and Go.",
     tags: ["Laravel", "Go", "REST"],
-    span: "sm:col-span-2",
+    span: "lg:col-span-2",
   },
   {
     kind: "frontend",
@@ -31,7 +31,7 @@ const services: (Service & { span: string })[] = [
     blurb:
       "Typed, responsive UIs with React and Next.js that feel quick and look sharp.",
     tags: ["React", "Next.js", "TypeScript", "Tailwind"],
-    span: "sm:col-span-3",
+    span: "lg:col-span-3",
   },
   {
     kind: "infra",
@@ -41,7 +41,7 @@ const services: (Service & { span: string })[] = [
     blurb:
       "Containerized deploys on self managed VPS with Docker, Traefik, and CI/CD.",
     tags: ["Docker", "Traefik", "nginx", "CI/CD"],
-    span: "sm:col-span-3",
+    span: "lg:col-span-3",
   },
   {
     kind: "data",
@@ -51,7 +51,7 @@ const services: (Service & { span: string })[] = [
     blurb:
       "Schema design and data modeling across SQL and NoSQL, tuned for real load.",
     tags: ["PostgreSQL", "Redis", "MongoDB", "MinIO"],
-    span: "sm:col-span-2",
+    span: "lg:col-span-2",
   },
 ];
 
@@ -109,7 +109,7 @@ export default function Home() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-5">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {services.map((service, i) => (
             <Reveal
               key={service.title}

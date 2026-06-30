@@ -151,7 +151,7 @@ function Backend({ soft }: { soft: string }) {
             <span className="font-mono text-[10px] text-black/55">{path}</span>
           </div>
         ))}
-        <div className="mt-1 flex items-center gap-2 rounded-md bg-black/[0.04] px-2 py-1.5">
+        <div className="mt-1 flex items-center gap-2">
           <span
             className="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold"
             style={{
@@ -164,6 +164,17 @@ function Backend({ soft }: { soft: string }) {
           <span className="font-mono text-[10px] text-black/45">
             application/json
           </span>
+        </div>
+        <div className="space-y-0.5 rounded-md bg-black/[0.04] px-2.5 py-2 font-mono text-[9px] leading-relaxed text-black/45 lg:hidden">
+          <div className="text-black/35">{"{"}</div>
+          <div className="pl-2.5">
+            <span className="text-black/60">&quot;id&quot;</span>: 12,
+          </div>
+          <div className="pl-2.5">
+            <span className="text-black/60">&quot;status&quot;</span>:{" "}
+            <span style={{ color: "#047857" }}>&quot;ok&quot;</span>
+          </div>
+          <div className="text-black/35">{"}"}</div>
         </div>
       </div>
     </Window>
@@ -259,7 +270,7 @@ function Data({ color }: { color: string }) {
     "13,39.6 13,37.2 80,37.2", // categories -> products
   ];
   return (
-    <div className="relative h-40 w-full">
+    <div className="relative h-44 w-full">
       <svg
         viewBox="0 0 100 60"
         preserveAspectRatio="none"

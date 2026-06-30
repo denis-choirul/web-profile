@@ -15,15 +15,19 @@ export type Service = {
 };
 
 /**
- * Per-kind placement so the mockups don't all sit centered. Each anchors to a
- * different edge with its own width and a slight tilt; the data card spans wide
- * since its bare tables read better with room.
+ * Per-kind mockup placement. On mobile every card uses a wide, centered,
+ * untilted mockup (the tilt + edge-anchoring only reads well in the asymmetric
+ * desktop grid). At `lg` each kind anchors to its own edge with a width and a
+ * slight tilt. Data stays centered at all sizes.
  */
 const placement: Record<ServiceKind, string> = {
-  backend: "right-3 -bottom-4 w-[82%] rotate-[2.5deg] sm:-bottom-5",
-  frontend: "right-2 -bottom-6 w-[80%] sm:-bottom-7",
-  infra: "left-3 -bottom-5 w-[84%] -rotate-[2deg] sm:-bottom-6",
-  data: "inset-x-4 -bottom-2 sm:-bottom-3",
+  backend:
+    "inset-x-4 -bottom-4 lg:inset-x-auto lg:right-3 lg:-bottom-5 lg:w-[82%] lg:rotate-[2.5deg]",
+  frontend:
+    "inset-x-4 -bottom-4 lg:inset-x-auto lg:right-2 lg:-bottom-7 lg:w-[80%]",
+  infra:
+    "inset-x-4 -bottom-4 lg:inset-x-auto lg:left-3 lg:-bottom-6 lg:w-[84%] lg:-rotate-[2deg]",
+  data: "inset-x-4 -bottom-3",
 };
 
 /**
@@ -36,7 +40,7 @@ export function ServiceCard({ service }: { service: Service }) {
 
   return (
     <div
-      className="group relative flex h-full min-h-[360px] flex-col overflow-hidden rounded-[var(--radius-card)] p-6 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+      className="group relative flex h-full min-h-[400px] flex-col overflow-hidden rounded-[var(--radius-card)] p-6 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] lg:min-h-[372px]"
       style={{ backgroundColor: accentVar[service.accent] }}
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
