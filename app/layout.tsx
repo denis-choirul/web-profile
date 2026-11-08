@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/app/components/nav";
 import { Footer } from "@/app/components/footer";
+import { site } from "@/app/data/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -15,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://denischoirul.dev"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Denis Choirul Ramadhani, Fullstack Developer",
     template: "%s · Denis Choirul Ramadhani",
@@ -56,7 +57,7 @@ export default function RootLayout({
         {/* One continuous gradient behind the nav + hero, so there's no seam */}
         <div
           aria-hidden="true"
-          className="bg-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px]"
+          className="bg-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] print:hidden"
         />
         <Nav />
         <main className="flex-1">{children}</main>

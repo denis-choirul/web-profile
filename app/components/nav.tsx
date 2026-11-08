@@ -44,7 +44,7 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="sticky top-0 z-50 print:hidden">
       <div className="mx-auto flex w-full max-w-5xl justify-center px-4 py-3">
         <nav
           className={cn(
