@@ -2,6 +2,7 @@ export const site = {
   name: "Denis Choirul Ramadhani",
   shortName: "Denis",
   role: "Fullstack Developer",
+  url: "https://deniscr.vercel.app",
   location: "Klaten / Yogyakarta, Indonesia",
   email: "denis.choirul.r@gmail.com",
   phone: "+62 857 4306 5515",

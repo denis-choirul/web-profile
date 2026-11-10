@@ -160,3 +160,44 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ----------------------------------------------------------------
+   Printable portfolio (/portfolio): each .sheet is one A4 page. Print
+   always uses the light (Dawn) palette so the PDF never comes out dark.
+----------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  html.dark {
+    --bg: #faf4ed;
+    --bg-soft: #fffaf3;
+    --ink: #575279;
+    --ink-soft: #907aa9;
+    --text: #575279;
+    --text-muted: #797593;
+    --card: #fffaf3;
+    --card-border: #00000010;
+    color-scheme: light;
+  }
+
+  html.dark .bg-mesh {
+    background-image:
+      radial-gradient(60% 50% at 20% 0%, #ebbcba66 0%, transparent 60%),
+      radial-gradient(50% 45% at 85% 5%, #c4a7e766 0%, transparent 55%),
+      radial-gradient(70% 40% at 50% 0%, #f6c17744 0%, transparent 70%);
+  }
+
+  body {
+    background: var(--bg-soft);
+  }
+
+  .sheet {
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

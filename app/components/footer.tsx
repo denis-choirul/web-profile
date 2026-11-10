@@ -35,7 +35,7 @@ function Ruler() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-ink/10 py-14">
+    <footer className="mt-24 border-t border-ink/10 py-14 print:hidden">
       <Container>
         <div className="flex flex-col justify-between gap-10 sm:flex-row">
           <div className="max-w-xs">

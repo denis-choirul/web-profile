@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import {
   SiLaravel,
   SiFilament,
+  SiLivewire,
   SiGo,
   SiReact,
   SiNextdotjs,
@@ -15,6 +16,7 @@ import {
   SiRedis,
   SiMongodb,
   SiMinio,
+  SiBitbucket,
 } from "react-icons/si";
 
 /**
@@ -25,6 +27,7 @@ import {
 export const techIcons: Record<string, IconType> = {
   Laravel: SiLaravel,
   Filament: SiFilament,
+  Livewire: SiLivewire,
   Go: SiGo,
   React: SiReact,
   "Next.js": SiNextdotjs,
@@ -38,4 +41,5 @@ export const techIcons: Record<string, IconType> = {
   Redis: SiRedis,
   MongoDB: SiMongodb,
   MinIO: SiMinio,
+  "Bitbucket Pipelines": SiBitbucket,
 };
