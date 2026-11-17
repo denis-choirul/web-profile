@@ -42,7 +42,16 @@ function SheetFooter({ page }: { page: number }) {
   return (
     <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-3 text-[9px] text-text-muted">
       <span>{site.name} · Portfolio</span>
-      <span>{String(page).padStart(2, "0")}</span>
+      <span className="flex items-center gap-3">
+        <a
+          href={site.url}
+          className="flex items-center gap-1 hover:text-ink-soft"
+        >
+          <LuGlobe className="size-2.5 shrink-0" />
+          {site.url.replace("https://", "")}
+        </a>
+        <span>{String(page).padStart(2, "0")}</span>
+      </span>
     </div>
   );
 }

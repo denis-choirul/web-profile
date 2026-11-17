@@ -42,7 +42,7 @@ export const caseStudies: CaseStudy[] = [
     year: "2026",
     role: "Solo: design, engineering & SEO",
     status: "Live, actively developed",
-    url: "https://zelio.ozonedigitech.com",
+    url: "https://zelio.ozonedigiverse.com/",
     tagline:
       "40+ image and PDF tools that run entirely in the browser. Your files never leave your device.",
     problem:
