@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Effima card thumbnail, 1600x1000 (16:10). Render with `pnpm thumbnails effima`.
+  A big "employees per department" donut with floating UI chips. Every number
+  is from the seeded demo company (dummy data, PT Media Nusantara), as shown on
+  the dashboard, attendance, and payroll screens in public/work/effima/:
+  23 employees (10 / 5 / 4 / 3 / 1 per department), payroll Rp 244.487.500,
+  8 pending requests, 238 on-time check-ins, Rendi Kurniawan paid Rp 6.825.000.
+  Brand: blue #3667f7, Inter (OFL, fonts/), mark.png from the app's brand assets.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Inter; font-weight: 100 900; src: url(fonts/Inter-latin.woff2); }
+
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; }
+
+      body {
+        position: relative;
+        font-family: Inter, sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(45% 60% at 68% 52%, #6f9bff 0%, transparent 70%),
+          linear-gradient(135deg, #2f5be8 0%, #1a3aa8 100%);
+      }
+
+      .head { position: absolute; left: 80px; top: 72px; display: flex; align-items: center; gap: 24px; font-size: 92px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+      .logo { width: 108px; height: 108px; padding: 15px; border-radius: 28px; background: #fff; box-shadow: 0 20px 44px -16px #0a1a5ccc; }
+      .logo img { display: block; width: 100%; height: 100%; }
+      .headline { position: absolute; left: 80px; bottom: 104px; font-size: 92px; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
+      .headline span { color: #b9cdff; }
+
+      .disc {
+        position: absolute; left: 760px; top: 175px; width: 650px; height: 650px; border-radius: 50%;
+        background: #fff; box-shadow: 0 50px 90px -40px #06134dcc, 0 0 0 18px #ffffff1f;
+      }
+      .disc svg { position: absolute; inset: 0; }
+      .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #0c1a47; }
+      .center b { font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      .center small { margin-top: 6px; font-size: 34px; font-weight: 500; color: #6b7593; }
+
+      .chip {
+        position: absolute; display: flex; align-items: center; gap: 18px;
+        padding: 20px 28px 20px 20px; border-radius: 24px; background: #fff; color: #0c1a47;
+        box-shadow: 0 28px 50px -22px #06134dcc;
+      }
+      .chip .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--bg); color: var(--fg); flex: none; }
+      .chip .ic svg { width: 34px; height: 34px; }
+      .chip p { font-size: 24px; font-weight: 500; color: #6b7593; line-height: 1.2; }
+      .chip strong { display: block; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #0c1a47; line-height: 1.15; }
+
+      .payroll { left: 610px; top: 132px; transform: rotate(-3deg); --bg: #e7f8ee; --fg: #16a34a; }
+      .pending { left: 1250px; top: 236px; transform: rotate(3deg); --bg: #fdecec; --fg: #e5484d; }
+      .ontime  { left: 1235px; top: 690px; transform: rotate(-2deg); --bg: #e9efff; --fg: #3667f7; }
+      .paid    { left: 600px; top: 760px; transform: rotate(2deg); --bg: #fff4e0; --fg: #d98a00; }
+      .badge { margin-left: 6px; padding: 6px 14px; border-radius: 999px; background: #e7f8ee; color: #15803d; font-size: 22px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="head"><span class="logo"><img src="mark.png" alt="" /></span>Effima</div>
+    <p class="headline">All of HR,<br /><span>one place.</span></p>
+
+    <div class="disc">
+      <!-- r=235, C=1476.5; 23 employees split 10/5/4/3/1, 8px gaps -->
+      <svg viewBox="0 0 650 650">
+        <g transform="rotate(-90 325 325)" fill="none" stroke-width="78">
+          <circle cx="325" cy="325" r="235" stroke="#3667f7" stroke-dasharray="634 1476.5" stroke-dashoffset="0" />
+          <circle cx="325" cy="325" r="235" stroke="#f4b740" stroke-dasharray="313 1476.5" stroke-dashoffset="-642" />
+          <circle cx="325" cy="325" r="235" stroke="#e870a0" stroke-dasharray="249 1476.5" stroke-dashoffset="-963" />
+          <circle cx="325" cy="325" r="235" stroke="#3cc0f0" stroke-dasharray="185 1476.5" stroke-dashoffset="-1220" />
+          <circle cx="325" cy="325" r="235" stroke="#d9dde5" stroke-dasharray="56 1476.5" stroke-dashoffset="-1413" />
+        </g>
+      </svg>
+      <div class="center"><b>23</b><small>employees</small></div>
+    </div>
+
+    <div class="chip payroll">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+      <p>Payroll · Nov<strong>Rp 244.487.500</strong></p>
+    </div>
+    <div class="chip pending">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span>
+      <p>Leave &amp; overtime<strong>8 to approve</strong></p>
+    </div>
+    <div class="chip ontime">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <p>This month<strong>238 on time</strong></p>
+    </div>
+    <div class="chip paid">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+      <p>Payslip · Rendi K.<strong>Rp 6.825.000</strong></p>
+      <span class="badge">✓ Paid</span>
+    </div>
+  </body>
+</html>

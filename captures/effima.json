@@ -1,0 +1,97 @@
+{
+  "project": "/path/to/app",
+  "start": "Laravel app: run a copy against a throwaway Postgres (`php artisan migrate:fresh --seed --force`, `php artisan serve --port 8200`). Shots use `before` to hit a temporary /__demo-login/{guard}/{email} route added only to that copy.",
+  "baseUrl": "http://localhost:8200",
+  "shots": [
+    {
+      "name": "d-dashboard",
+      "path": "/admin",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/dashboard.jpg"
+      ]
+    },
+    {
+      "name": "attendance",
+      "path": "/admin/attendance-records",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/attendance.jpg"
+      ]
+    },
+    {
+      "name": "org",
+      "path": "/admin/organization-structure",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/organization.jpg"
+      ]
+    },
+    {
+      "name": "payroll",
+      "path": "/admin/payroll/payrolls",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/payroll.jpg"
+      ]
+    },
+    {
+      "name": "approval",
+      "path": "/admin/attendance-requests/01m875229q2yh087chedxpddcq/edit",
+      "before": "http://localhost:8200/__demo-login/web/approver@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/approval.jpg"
+      ]
+    },
+    {
+      "name": "lms",
+      "path": "/admin/l-m-s/lms-courses",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/lms.jpg"
+      ]
+    },
+    {
+      "name": "candidate",
+      "path": "/candidate",
+      "before": "http://localhost:8200/__demo-login/candidate/kandidat@mail.com",
+      "viewport": "desktop",
+      "out": [
+        "public/work/effima/candidate.jpg"
+      ]
+    },
+    {
+      "name": "m-dashboard",
+      "path": "/admin",
+      "before": "http://localhost:8200/__demo-login/web/superadmin@mail.com",
+      "viewport": "mobile",
+      "out": [
+        "public/work/effima/mobile-dashboard.jpg"
+      ]
+    },
+    {
+      "name": "m-approval",
+      "path": "/admin/attendance-requests/01m875229q2yh087chedxpddcq/edit",
+      "before": "http://localhost:8200/__demo-login/web/approver@mail.com",
+      "viewport": "mobile",
+      "out": [
+        "public/work/effima/mobile-approval.jpg"
+      ]
+    },
+    {
+      "name": "m-candidate",
+      "path": "/candidate",
+      "before": "http://localhost:8200/__demo-login/candidate/kandidat@mail.com",
+      "viewport": "mobile",
+      "out": [
+        "public/work/effima/mobile-candidate.jpg"
+      ]
+    }
+  ]
+}

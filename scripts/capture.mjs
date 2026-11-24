@@ -20,6 +20,7 @@
  *         "name": "d-home",                 // used for filtering + contact sheet
  *         "path": "/",                      // appended to baseUrl
  *         "viewport": "desktop",            // desktop 1440x900@2 | mobile 390x844@3
+ *         "before": "http://localhost:3100/login-as/demo",  // optional, URL visited first (log in as a demo user)
  *         "out": ["thumbnails/zelio/screens/d-home.png"],  // .png or .jpg
  *         "upload": ["/abs/or/repo-relative/file.jpg"],    // optional, first file input
  *         "actions": [                      // optional, run in order
@@ -126,7 +127,7 @@ const ACTIONS = {
   })()`,
 };
 
-async function shoot(chrome, { url, viewport = "desktop", out, upload, actions = [], full = false, settle = 6000, scale }) {
+async function shoot(chrome, { url, before, viewport = "desktop", out, upload, actions = [], full = false, settle = 6000, scale }) {
   const vp = VIEWPORTS[viewport] ?? fail(`unknown viewport "${viewport}"`);
   await chrome.send("Emulation.setDeviceMetricsOverride", { ...vp, ...(scale && { deviceScaleFactor: scale }) });
   await chrome.send("Emulation.setUserAgentOverride", { userAgent: vp.mobile ? MOBILE_UA : "" });
@@ -136,6 +137,11 @@ async function shoot(chrome, { url, viewport = "desktop", out, upload, actions =
       { name: "prefers-reduced-motion", value: "reduce" },
     ],
   });
+  if (before) {
+    // e.g. a login URL: Chrome keeps the session cookie for the shots that follow
+    await chrome.send("Page.navigate", { url: before });
+    await sleep(2500);
+  }
   await chrome.send("Page.navigate", { url });
   await sleep(settle);
   await chrome.evaluate(HIDE_DEV);

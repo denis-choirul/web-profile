@@ -95,6 +95,7 @@ export const projects: Project[] = [
   {
     slug: "effima",
     cover: "/portfolio/effima/dashboard.png",
+    thumbnail: "/work/effima.png",
     title: "Effima",
     category: "HR Management System",
     accent: "blue",
@@ -102,7 +103,7 @@ export const projects: Project[] = [
     role: "Fullstack Developer",
     tagline:
       "One HR platform for the whole employee lifecycle: hiring, attendance, approvals, payroll, and training.",
-    summary: "HR platform from hiring to payroll, in one place",
+    summary: "Attendance, payroll, approvals, and hiring for HR teams",
     tech: ["Laravel", "Filament", "Livewire", "REST API"],
     overview:
       "The client ran HR across spreadsheets, chat approvals, and separate tools per branch. Effima brings it into a single admin platform: organization structure, recruitment, attendance, leave and overtime with approval flows, payroll, and a built-in LMS, scoped per company and branch.",
@@ -113,6 +114,39 @@ export const projects: Project[] = [
       "Granular roles and permissions per company and branch, with a company switcher for group-level admins.",
     ],
     featured: true,
+    gallery: [
+      {
+        src: "/work/effima/dashboard.jpg",
+        caption: "HR dashboard: headcount, open applicants, payroll total, pending requests, and attendance trends.",
+      },
+      {
+        src: "/work/effima/attendance.jpg",
+        caption: "Attendance records per employee for the period: present, late, leave, absent, and total hours.",
+      },
+      {
+        src: "/work/effima/organization.jpg",
+        caption: "Organization chart built from departments and positions, with headcount per unit.",
+      },
+      {
+        src: "/work/effima/approval.jpg",
+        caption: "An approver reviews a leave request, with the requester's details and approval history.",
+      },
+      {
+        src: "/work/effima/payroll.jpg",
+        caption: "Payroll per employee: gross, deductions, and net pay, with a downloadable slip.",
+      },
+      {
+        src: "/work/effima/lms.jpg",
+        caption: "Built-in LMS: training courses with participants, schedules, and publish status.",
+      },
+      {
+        src: "/work/effima/candidate.jpg",
+        caption: "Candidate portal: profile completeness, next recruitment step, and open vacancies.",
+      },
+      { src: "/work/effima/mobile-dashboard.jpg", caption: "Dashboard", device: "mobile" },
+      { src: "/work/effima/mobile-approval.jpg", caption: "Request approval", device: "mobile" },
+      { src: "/work/effima/mobile-candidate.jpg", caption: "Candidate portal", device: "mobile" },
+    ],
   },
   {
     slug: "curva-s",
