@@ -1,0 +1,310 @@
+{
+  "project": "/path/to/app (curva-s-web + curva-s-backend)",
+  "start": "Copy the seeded demo DB: createdb curva_showcase -T curva_demo (docs/demo/SKENARIO_DEMO.md, fictional Nusantara Group data, password 'password'). API: DB_DATABASE=curva_showcase php artisan serve --port 8000 in curva-s-backend. Web: pnpm exec next dev -p 3100 in curva-s-web (.env.local points at :8000). Revert CLAUDE.md and next-env.d.ts that next dev rewrites.",
+  "baseUrl": "http://localhost:3100",
+  "shots": [
+    {
+      "name": "dashboard",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "hendra.wijaya@nusantaragroup.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Company\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/dashboard'"
+        },
+        {
+          "wait": 12000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/dashboard.jpg"
+      ]
+    },
+    {
+      "name": "scurve",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "rizky.pratama@nusantarakarya.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Project\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/dashboard'"
+        },
+        {
+          "wait": 14000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/project-dashboard.jpg",
+        "thumbnails/curva-s/screens/d-scurve.jpg"
+      ]
+    },
+    {
+      "name": "boq",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "dian.permatasari@nusantarakarya.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Company\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/project-control/boq-management/01a0f87b-894f-736d-ac07-a1db2378065a/detail?tab=execution'"
+        },
+        {
+          "wait": 14000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/boq.jpg",
+        "thumbnails/curva-s/screens/d-boq.jpg"
+      ]
+    },
+    {
+      "name": "po",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "fajar.nugroho@nusantarakarya.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Company\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/procurement/purchase-order'"
+        },
+        {
+          "wait": 14000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/purchase-orders.jpg"
+      ]
+    },
+    {
+      "name": "approval",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "hendra.wijaya@nusantaragroup.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Company\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/approval-management/approval-request'"
+        },
+        {
+          "wait": 12000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/approvals.jpg"
+      ]
+    },
+    {
+      "name": "delivery",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "yusuf.hidayat@nusantarakarya.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Company\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/logistic/delivery-order'"
+        },
+        {
+          "wait": 12000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/delivery-orders.jpg"
+      ]
+    },
+    {
+      "name": "pmon",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 2000,
+      "actions": [
+        {
+          "eval": "document.cookie.split(';').forEach(c=>{document.cookie=c.split('=')[0].trim()+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}); localStorage.clear(); sessionStorage.clear(); location.href='/login'"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": "^Masukkan email$",
+          "value": "rizky.pratama@nusantarakarya.co.id"
+        },
+        {
+          "fill": "^Masukkan password$",
+          "value": "password"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "[...document.querySelectorAll(\"button,a,[role=button],div\")].filter(e=>e.textContent.includes(\"Portal Project\")).pop().click()"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "eval": "location.href='/project-management/project-monitoring'"
+        },
+        {
+          "wait": 14000
+        }
+      ],
+      "out": [
+        "public/work/curva-s/project-monitoring.jpg"
+      ]
+    }
+  ]
+}

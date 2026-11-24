@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Curva-S card thumbnail, 1600x1000 (16:10). Render with `pnpm thumbnails curva-s`.
+  The S-curve itself is the layout: one huge planned-vs-actual curve runs edge to
+  edge, the headline sits in the empty space above it, the wordmark below it,
+  and one chip marks the end of the curve. Numbers are from the seeded demo group
+  (dummy data, Nusantara Group) as shown on the dashboards in public/work/curva-s/:
+  actual 96,96% vs planned 94,9%, +2,05% on project NKK-P01.
+  Brand: teal #01aaa7 (the app's primary), logo.svg from the app, Inter (OFL, fonts/).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Inter; font-weight: 100 900; src: url(fonts/Inter-latin.woff2); }
+
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; }
+
+      body {
+        position: relative;
+        font-family: Inter, sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(60% 70% at 78% 28%, #3fd6d2 0%, transparent 70%),
+          linear-gradient(160deg, #01aaa7 0%, #05716f 100%);
+      }
+
+      svg.curve { position: absolute; inset: 0; }
+
+      .headline { position: absolute; left: 88px; top: 92px; font-size: 128px; font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
+      .headline span { color: #bff3f1; }
+
+      .brand { position: absolute; right: 88px; bottom: 76px; display: flex; align-items: center; gap: 22px; font-size: 80px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+      .logo { width: 96px; height: 96px; padding: 12px; border-radius: 26px; background: #fff; box-shadow: 0 20px 44px -16px #03403fcc; }
+      .logo img { display: block; width: 100%; height: 100%; }
+
+      .chip {
+        position: absolute; left: 930px; top: 318px; display: flex; align-items: center; gap: 18px;
+        padding: 20px 30px 20px 20px; border-radius: 24px; background: #fff; color: #0b2f2e;
+        box-shadow: 0 28px 50px -22px #032e2dcc;
+      }
+      .chip .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: #e7f8ee; color: #16a34a; flex: none; }
+      .chip .ic svg { width: 34px; height: 34px; }
+      .chip p { font-size: 24px; font-weight: 500; color: #5b7473; line-height: 1.2; white-space: nowrap; }
+      .chip strong { display: block; font-size: 38px; font-weight: 700; letter-spacing: -0.02em; color: #0b2f2e; line-height: 1.15; }
+    </style>
+  </head>
+  <body>
+    <svg class="curve" viewBox="0 0 1600 1000">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.26" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0.04" />
+        </linearGradient>
+      </defs>
+      <!-- faint grid -->
+      <g stroke="#fff" stroke-opacity="0.12" stroke-width="2">
+        <path d="M0 250H1600M0 450H1600M0 650H1600M0 850H1600" />
+      </g>
+      <!-- planned: dashed S, a bit behind -->
+      <path d="M-20 912C560 906 770 884 940 706C1080 560 1210 336 1410 258C1500 222 1570 214 1640 212" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="8" stroke-dasharray="3 20" stroke-linecap="round" />
+      <!-- actual: area + thick line -->
+      <path d="M-20 900C500 892 710 862 860 640C1000 430 1150 262 1350 206C1450 178 1530 172 1640 170 L1640 1000 L-20 1000 Z" fill="url(#fill)" />
+      <path d="M-20 900C500 892 710 862 860 640C1000 430 1150 262 1350 206C1450 178 1530 172 1640 170" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" />
+      <circle cx="1500" cy="177" r="30" fill="#01aaa7" stroke="#fff" stroke-width="14" />
+    </svg>
+
+    <p class="headline">Every project,<br /><span>on track.</span></p>
+
+    <div class="chip" style="left: 1090px; top: 24px;">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+      <p>Actual vs plan<strong>96,96% · +2,05%</strong></p>
+    </div>
+
+    <div class="brand"><span class="logo"><img src="logo.svg" alt="" /></span>Curva-S</div>
+  </body>
+</html>

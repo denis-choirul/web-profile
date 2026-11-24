@@ -70,6 +70,11 @@ export const projects: Project[] = [
       "One prerendered, bilingual landing page per search intent, so each of the 40+ tools can rank on its own.",
     ],
     featured: true,
+    resume: {
+      subtitle: "Image & PDF Toolkit",
+      summary:
+        "Designed and built solo a toolkit of 40+ image and PDF tools that run entirely in the browser, with no upload and no account: AI background removal with an ONNX model on WebGPU (WASM fallback) in a self-healing Web Worker, and a client-side PDF pipeline (merge, split, compress, sign, convert). One prerendered, bilingual landing page per search intent so each tool can rank on its own.",
+    },
     gallery: [
       {
         src: "/work/zelio/remove-background.jpg",
@@ -114,6 +119,11 @@ export const projects: Project[] = [
       "Granular roles and permissions per company and branch, with a company switcher for group-level admins.",
     ],
     featured: true,
+    resume: {
+      subtitle: "HR Management System",
+      summary:
+        "Built features across an HR platform covering the employee lifecycle: multi-level approval workflows for leave, overtime, and assignments with real-time WebSocket notifications, a payroll engine (salary components, allowances, deductions, overtime, BPJS, PPh 21), GPS-based attendance through a REST API for the mobile app, and granular roles and permissions per company and branch.",
+    },
     gallery: [
       {
         src: "/work/effima/dashboard.jpg",
@@ -218,6 +228,7 @@ export const projects: Project[] = [
   {
     slug: "curva-s",
     cover: "/portfolio/curva-s/dashboard.png",
+    thumbnail: "/work/curva-s.png",
     title: "Curva-S",
     category: "Construction ERP",
     accent: "purple",
@@ -225,8 +236,8 @@ export const projects: Project[] = [
     role: "Backend Lead",
     tagline:
       "An ERP-style platform that keeps big, segmented construction projects from drifting off the rails.",
-    summary: "ERP that keeps big construction projects on track",
-    tech: ["Laravel", "PostgreSQL", "REST API"],
+    summary: "Run construction projects from tender to billing on one S-curve",
+    tech: ["Laravel", "PostgreSQL", "Sanctum", "Docker", "REST API"],
     overview:
       "Construction projects are messy: budgets, manpower, subcontractors, and warehouses all moving at once. Curva-S pulls it into one platform covering project and prospectus control, BoQ/RAB estimation, tendering, payroll, subcontractor and supplier management, and material warehouse tracking.",
     contributions: [
@@ -241,6 +252,38 @@ export const projects: Project[] = [
       summary:
         "Led backend and database design for an ERP-style platform managing segmented construction projects: project and prospectus control, BoQ/RAB estimation, tendering, manpower payroll, subcontractor and supplier management, and material warehouse tracking. Set coding standards, ran PR reviews, and owned the database schema as backend lead.",
     },
+    gallery: [
+      {
+        src: "/work/curva-s/dashboard.jpg",
+        caption: "Company dashboard: active, delayed, and completed projects with planned vs actual progress across the portfolio.",
+      },
+      {
+        src: "/work/curva-s/project-dashboard.jpg",
+        caption: "Project S-curve: original plan, current plan, and actual progress, with variance and an On Track / Delayed status.",
+      },
+      {
+        src: "/work/curva-s/boq.jpg",
+        caption: "Bill of Quantities as a tree of work items, with budget (RAB), execution budget (CCO), and actual side by side.",
+      },
+      {
+        src: "/work/curva-s/purchase-orders.jpg",
+        caption: "Purchase orders per project and vendor, built from purchase requests and approved quantities.",
+      },
+      {
+        src: "/work/curva-s/approvals.jpg",
+        caption: "One approval inbox for purchase, payment, cost, leave, overtime, and stock requests.",
+      },
+      {
+        src: "/work/curva-s/delivery-orders.jpg",
+        caption: "Delivery orders moving stock between warehouses and project sites.",
+      },
+      {
+        src: "/work/curva-s/project-monitoring.jpg",
+        caption: "Project monitoring: work items by section with schedule, owner, and progress.",
+      },
+      { src: "/portfolio/curva-s/mobile-home.png", caption: "Field app home", device: "mobile" },
+      { src: "/portfolio/curva-s/mobile-attendance.png", caption: "Attendance per workplace", device: "mobile" },
+    ],
   },
   {
     slug: "paketur",
@@ -355,11 +398,6 @@ export const projects: Project[] = [
       "Wired up student progress tracking and result views.",
     ],
     featured: true,
-    resume: {
-      subtitle: "EdTech Assessment Platform",
-      summary:
-        "Developed the Next.js frontend for a learning and assessment platform featuring a question bank, timed tests, interactive practice, and student progress tracking.",
-    },
   },
   {
     slug: "toko-racing",
@@ -404,11 +442,6 @@ export const projects: Project[] = [
       "Implemented rider registration, ticketing, and lap-time records.",
       "Built reporting for organizers.",
     ],
-    resume: {
-      subtitle: "Racing Event Management",
-      summary:
-        "Built a fullstack application for managing racing events: rider registration and management, spectator ticket sales, lap-time records, and reporting.",
-    },
   },
 ];
 
