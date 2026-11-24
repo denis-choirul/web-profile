@@ -53,6 +53,7 @@ export default async function ProjectPage({
   const study = caseStudies.find((c) => c.slug === slug);
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
   const desktop = project.gallery?.filter((s) => s.device !== "mobile") ?? [];
   const mobile = project.gallery?.filter((s) => s.device === "mobile") ?? [];
 
@@ -63,6 +64,13 @@ export default async function ProjectPage({
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div>
+          <Link
+            href="/#work"
+            className="group mb-8 inline-flex items-center gap-2 text-sm font-medium text-text-muted transition-colors hover:text-ink"
+          >
+            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            All work
+          </Link>
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
               {project.category}
@@ -262,30 +270,59 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {/* Next project */}
-        <div>
-          <Reveal>
+        {/* Previous / next project, and the way back to the list */}
+        <nav aria-label="More projects" className="mt-20 border-t border-ink/10 pt-8">
+          <div className="grid grid-cols-2 gap-6">
+            <ProjectLink project={prev} direction="prev" />
+            <ProjectLink project={next} direction="next" />
+          </div>
+          <div className="mt-10 flex justify-center">
             <Link
-              href={`/work/${next.slug}`}
-              className="group mt-20 flex items-baseline justify-between gap-4 border-t border-ink/10 pt-8"
+              href="/#work"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink/5"
             >
-              <span>
-                <span className="text-sm text-text-muted">Next project</span>
-                <span className="mt-1 block font-display text-2xl font-bold text-ink sm:text-3xl">
-                  {next.title}
-                  <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </span>
-                <span className="mt-1 block text-sm text-text-muted">
-                  {next.summary}
-                </span>
-              </span>
+              ← All work
             </Link>
-          </Reveal>
-        </div>
+          </div>
+        </nav>
       </div>
     </Container>
+  );
+}
+
+function ProjectLink({
+  project,
+  direction,
+}: {
+  project: Project;
+  direction: "prev" | "next";
+}) {
+  const isNext = direction === "next";
+  return (
+    <Link
+      href={`/work/${project.slug}`}
+      className={`group block ${isNext ? "text-right" : ""}`}
+    >
+      <span className="text-sm text-text-muted">
+        {isNext ? "Next project" : "Previous project"}
+      </span>
+      <span className="mt-1 block font-display text-2xl font-bold text-ink sm:text-3xl">
+        {!isNext && (
+          <span className="mr-2 inline-block transition-transform group-hover:-translate-x-1">
+            ←
+          </span>
+        )}
+        {project.title}
+        {isNext && (
+          <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        )}
+      </span>
+      <span className="mt-1 hidden text-sm text-text-muted sm:block">
+        {project.summary}
+      </span>
+    </Link>
   );
 }
 
