@@ -147,6 +147,71 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "bayarinaja",
+    title: "Bayarinaja",
+    category: "Point of Sale for F&B",
+    accent: "green",
+    year: "2026",
+    role: "Fullstack Developer (web + APIs), team project",
+    tagline:
+      "One web back office for every outlet of a cafe or restaurant, fed by Android cashier phones that keep selling offline.",
+    problem:
+      "Small F&B owners with more than one outlet juggle a cashier device per outlet, a notebook for stock, and spreadsheets for sales. Menus and prices drift between outlets, and the owner only sees the day's numbers after closing.",
+    solution:
+      "Bayarinaja is a multi-tenant POS SaaS. Owners run every outlet from one web back office: menus and prices per outlet, stock and raw materials, staff and cashier phones, transactions, and sales reports. Cashier phones (a Flutter app built by a teammate) sell offline and sync through an API I built. I built both web apps and all three APIs.",
+    stats: [
+      { value: "3", label: "APIs on one shared business-rule layer" },
+      { value: "2", label: "web apps: owner back office and internal console" },
+      { value: "Offline", label: "cashier sales sync later, with no duplicates" },
+    ],
+    highlights: [
+      {
+        title: "One rule layer, three APIs",
+        body: "Elysia APIs on Bun for the back office, the internal console, and the cashier app are thin adapters over one application package, so web, console, and phone obey the same business rules.",
+      },
+      {
+        title: "Offline-safe sync",
+        body: "Every change from a phone can be resent without creating duplicates, and money and stock are append-only ledgers, so a cashier that was offline all day syncs cleanly.",
+      },
+      {
+        title: "Strict tenant isolation",
+        body: "Every query is scoped to the organization and outlet by a scoped Prisma client, and composite foreign keys keep references inside one tenant. Authorization always comes from the server.",
+      },
+      {
+        title: "Typed end to end",
+        body: "The React back office (TanStack Start and Query) calls the APIs through Eden clients typed from the Elysia routes, with no hand-written API layer to drift.",
+      },
+    ],
+    moreHighlights: [
+      {
+        title: "Reports per outlet",
+        body: "Sales, payments, and products by outlet, cashier, and period, with Excel export.",
+      },
+      {
+        title: "Background jobs",
+        body: "An outbox worker on BullMQ and Redis; the database stays the source of truth.",
+      },
+    ],
+    tech: ["Bun", "TypeScript", "Elysia", "Prisma", "PostgreSQL", "TanStack Start", "React", "BullMQ", "Turborepo"],
+    screenshots: [
+      {
+        src: "/work/bayarinaja/dashboard.jpg",
+        caption:
+          "Owner dashboard: today's sales, money received per payment method, and best sellers across outlets (demo data).",
+      },
+      {
+        src: "/work/bayarinaja/reports.jpg",
+        caption: "Sales report for any period, by day, with refunds, discounts, and net sales.",
+      },
+      {
+        src: "/work/bayarinaja/transaction.jpg",
+        caption: "One transaction: items, QRIS payment, refunds, and a digital receipt link.",
+      },
+      { src: "/work/bayarinaja/mobile-catalog.jpg", caption: "Cashier app catalog", device: "mobile" },
+      { src: "/work/bayarinaja/mobile-qris.jpg", caption: "QRIS payment", device: "mobile" },
+    ],
+  },
+  {
     slug: "curva-s",
     title: "Curva-S",
     category: "Construction ERP",

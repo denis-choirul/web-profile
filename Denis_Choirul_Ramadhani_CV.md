@@ -6,18 +6,19 @@
 - Phone: +62 857 4306 5515
 - Email: denis.choirul.r@gmail.com
 - LinkedIn: https://www.linkedin.com/in/denis-choirul-ramadhani/
+- GitHub: https://github.com/denis-choirul
+- Website: https://deniscr.vercel.app
 
 ## Summary
 
-Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture with PHP and Laravel (REST APIs, Filament admin panels) and on modern frontends with React, Next.js, and TypeScript. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.
+Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture in PHP and Laravel (REST APIs, Filament admin panels) and in TypeScript (Bun, Elysia, Prisma), and on modern frontends with React, Next.js, and TanStack. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.
 
 ## Skills
 
-- **Backend:** PHP, Laravel, Livewire, Filament, REST API design, OOP, Go
-- **Frontend:** JavaScript (ES6+), TypeScript, React, Next.js, TanStack Query, Tailwind CSS, HTML, CSS, Bootstrap, jQuery
-- **Databases & Storage:** PostgreSQL, MySQL, MongoDB, Redis, MinIO
-- **DevOps & Tools:** Docker, Docker Compose, Traefik, nginx, Linux (Ubuntu) VPS, CI/CD (Bitbucket Pipelines, GitHub Actions), Git
-- **Additional:** Java, Spring Boot
+- **Backend:** PHP, Laravel, Livewire, Filament, Go, Bun, Elysia, Java / Spring Boot, REST API design, OOP
+- **Frontend:** JavaScript (ES6+), TypeScript, React, Next.js, TanStack (Start, Router, Query), Tailwind CSS, HTML, CSS, Bootstrap, jQuery
+- **Databases & Storage:** PostgreSQL, MySQL, MongoDB, Prisma, Redis, BullMQ, MinIO
+- **DevOps & Tools:** Docker, Docker Compose, Traefik, nginx, Linux (Ubuntu) VPS, CI/CD (Bitbucket Pipelines, GitHub Actions), Vercel, Turborepo, Git
 
 ## Experience
 
@@ -58,9 +59,21 @@ Fullstack web developer with 6+ years building and shipping production web appli
 
 ## Selected Projects
 
+### Zelio, Image & PDF Toolkit
+Designed and built solo a toolkit of 40+ image and PDF tools that run entirely in the browser, with no upload and no account: AI background removal with an ONNX model on WebGPU (WASM fallback) in a self-healing Web Worker, and a client-side PDF pipeline (merge, split, compress, sign, convert). One prerendered, bilingual landing page per search intent so each tool can rank on its own.
+**Tech:** Next.js, TypeScript, WebGPU, WebAssembly
+
+### Effima, HR Management System
+Built features across an HR platform covering the employee lifecycle: multi-level approval workflows for leave, overtime, and assignments with real-time WebSocket notifications, a payroll engine (salary components, allowances, deductions, overtime, BPJS, PPh 21), GPS-based attendance through a REST API for the mobile app, and granular roles and permissions per company and branch.
+**Tech:** Laravel, Filament, Livewire, REST API
+
+### Bayarinaja, Multi-outlet Point of Sale for F&B
+Built the web back office, the internal console, and all three APIs for a multi-tenant POS SaaS used by cafes and restaurants: menus and prices per outlet, stock and raw materials, staff, transactions, and sales reports. TypeScript monorepo on Bun with Elysia APIs on one shared business-rule layer, Prisma and PostgreSQL with strict tenant isolation, and offline-safe idempotent sync for the Flutter cashier app.
+**Tech:** Bun, TypeScript, Elysia, Prisma, PostgreSQL, TanStack Start, React
+
 ### Curva-S, Construction Project Management Platform
 Led backend and database design for an ERP-style platform managing segmented construction projects: project and prospectus control, BoQ/RAB estimation, tendering, manpower payroll, subcontractor and supplier management, and material warehouse tracking. Set coding standards, ran PR reviews, and owned the database schema as backend lead.
-**Tech:** Laravel, PostgreSQL, REST API
+**Tech:** Laravel, PostgreSQL, Sanctum, Docker, REST API
 
 ### Grobax, Supply Chain Platform
 Built the backend API and Filament admin panel for a platform connecting suppliers with end users and resellers, covering purchase orders, supply requests, warehouse and factory flow, delivery, and payment. Owned production infrastructure with Docker and Traefik on a self-managed VPS.
@@ -74,17 +87,9 @@ Built a fullstack ERP for dairy and livestock operations: livestock and barn man
 Built the Laravel backend and Filament admin panel for a hospital HR system handling leave, overtime, and payroll, exposing REST APIs consumed by the mobile app.
 **Tech:** Laravel, Filament, REST API
 
-### Star Winner, EdTech Assessment Platform
-Developed the Next.js frontend for a learning and assessment platform featuring a question bank, timed tests, interactive practice, and student progress tracking.
-**Tech:** Next.js, React, TypeScript
-
 ### Toko Racing, Automotive Marketplace
 Built the Laravel API and Filament admin panel for an automotive-parts marketplace with catalog by model and manufacturer, ordering, shipping, and payment, and managed the deployment infrastructure.
 **Tech:** Laravel, Filament, Docker, VPS
-
-### Event Racing, Racing Event Management
-Built a fullstack application for managing racing events: rider registration and management, spectator ticket sales, lap-time records, and reporting.
-**Tech:** Laravel, React
 
 ## Education
 

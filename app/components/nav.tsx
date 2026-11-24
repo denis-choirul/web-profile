@@ -21,9 +21,11 @@ const items: {
   label: string;
   Icon: IconType;
   iconOnly?: boolean;
+  /** path prefix that marks this item active, when it differs from href */
+  match?: string;
 }[] = [
   { href: "/", label: "Home", Icon: HomeIcon, iconOnly: true },
-  { href: "/work", label: "Work", Icon: BriefcaseIcon },
+  { href: "/#work", label: "Work", Icon: BriefcaseIcon, match: "/work" },
   { href: "/about", label: "About", Icon: UserIcon },
   { href: "/contact", label: "Contact", Icon: MailIcon },
 ];
@@ -33,8 +35,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [dark, toggleTheme] = useDarkMode();
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (item: (typeof items)[number]) =>
+    item.href === "/" ? pathname === "/" : pathname.startsWith(item.match ?? item.href);
 
   // Transparent over the hero, collapses into a floating island on scroll.
   useEffect(() => {
@@ -55,7 +57,7 @@ export function Nav() {
           )}
         >
           {items.map((item) => {
-            const active = isActive(item.href);
+            const active = isActive(item);
             return (
               <Link
                 key={item.href}

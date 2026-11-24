@@ -1,0 +1,72 @@
+{
+  "project": "/path/to/app",
+  "start": "pnpm dev --port 3100",
+  "baseUrl": "http://localhost:3100/en",
+  "shots": [
+    {
+      "name": "d-home",
+      "path": "",
+      "viewport": "desktop",
+      "out": ["thumbnails/zelio/screens/d-home.jpg"]
+    },
+    {
+      "name": "m-home",
+      "path": "",
+      "viewport": "mobile",
+      "out": ["public/work/zelio/mobile-home.jpg"]
+    },
+    {
+      "name": "m-rmbg",
+      "path": "/remove-background",
+      "viewport": "mobile",
+      "actions": [{ "scrollTo": "Sample results", "offset": 110 }],
+      "out": ["thumbnails/zelio/screens/m-rmbg.jpg", "public/work/zelio/mobile-remove-background.jpg"]
+    },
+    {
+      "name": "m-compress",
+      "path": "/compress-image",
+      "viewport": "mobile",
+      "out": ["thumbnails/zelio/screens/m-compress.jpg", "public/work/zelio/mobile-compress.jpg"]
+    },
+    {
+      "name": "remove-background",
+      "path": "/remove-background",
+      "viewport": "desktop",
+      "actions": [{ "scrollTo": "Sample results", "offset": 140 }],
+      "out": ["public/work/zelio/remove-background.jpg"]
+    },
+    {
+      "name": "compress",
+      "path": "/compress-image",
+      "viewport": "desktop",
+      "upload": [
+        "captures/assets/zelio/produk-photo.jpg",
+        "captures/assets/zelio/orang-photo.jpg",
+        "captures/assets/zelio/hewan-photo.jpg"
+      ],
+      "actions": [
+        { "click": "Compress" },
+        { "wait": 5000 },
+        { "scrollTo": "Compress images", "offset": 130 }
+      ],
+      "out": ["public/work/zelio/compress.jpg"]
+    },
+    {
+      "name": "qr-code",
+      "path": "/qr-code-generator",
+      "viewport": "desktop",
+      "actions": [
+        { "fill": "example\\.com", "value": "https://zelio.ozonedigiverse.com" },
+        { "click": "Teal" }
+      ],
+      "out": ["public/work/zelio/qr-code.jpg"]
+    },
+    {
+      "name": "tools",
+      "path": "",
+      "viewport": "desktop",
+      "actions": [{ "scrollTo": "Popular tasks", "offset": 120 }],
+      "out": ["public/work/zelio/tools.jpg"]
+    }
+  ]
+}

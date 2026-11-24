@@ -17,6 +17,11 @@ import {
   SiMongodb,
   SiMinio,
   SiBitbucket,
+  SiBun,
+  SiPrisma,
+  SiTurborepo,
+  SiVercel,
+  SiFlutter,
 } from "react-icons/si";
 
 /**
@@ -42,4 +47,9 @@ export const techIcons: Record<string, IconType> = {
   MongoDB: SiMongodb,
   MinIO: SiMinio,
   "Bitbucket Pipelines": SiBitbucket,
+  Bun: SiBun,
+  Prisma: SiPrisma,
+  Turborepo: SiTurborepo,
+  Vercel: SiVercel,
+  Flutter: SiFlutter,
 };

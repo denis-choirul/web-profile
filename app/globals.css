@@ -201,3 +201,22 @@ body {
     print-color-adjust: exact;
   }
 }
+
+/* ----------------------------------------------------------------
+   Resume (/resume): normal A4 margins, plain white page. The global
+   @page above has zero margin for the full-bleed /portfolio sheets.
+----------------------------------------------------------------- */
+@page resume {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  .resume {
+    page: resume;
+  }
+
+  body:has(.resume) {
+    background: #fff;
+  }
+}
