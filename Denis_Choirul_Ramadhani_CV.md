@@ -6,6 +6,8 @@
 - Phone: +62 857 4306 5515
 - Email: denis.choirul.r@gmail.com
 - LinkedIn: https://www.linkedin.com/in/denis-choirul-ramadhani/
+- GitHub: https://github.com/denis-choirul
+- Website: https://deniscr.vercel.app
 
 ## Summary
 
@@ -13,11 +15,10 @@ Fullstack web developer with 6+ years building and shipping production web appli
 
 ## Skills
 
-- **Backend:** PHP, Laravel, Livewire, Filament, REST API design, OOP, Go
+- **Backend:** PHP, Laravel, Livewire, Filament, Go, Java / Spring Boot, REST API design, OOP
 - **Frontend:** JavaScript (ES6+), TypeScript, React, Next.js, TanStack Query, Tailwind CSS, HTML, CSS, Bootstrap, jQuery
 - **Databases & Storage:** PostgreSQL, MySQL, MongoDB, Redis, MinIO
 - **DevOps & Tools:** Docker, Docker Compose, Traefik, nginx, Linux (Ubuntu) VPS, CI/CD (Bitbucket Pipelines, GitHub Actions), Git
-- **Additional:** Java, Spring Boot
 
 ## Experience
 
