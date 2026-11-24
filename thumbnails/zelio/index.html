@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Zelio card thumbnail, 1600x1000 (16:10). Render with `pnpm thumbnails`.
+  Brand: navy #0B3744, teal #2A8E9E, mint #80D2CF, Figtree (OFL, fonts/).
+  Screens in screens/ were captured from the Zelio app (/en) at 1440x900@2x
+  and 390x844@3x.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Figtree; font-weight: 500; src: url(fonts/Figtree-500.ttf); }
+      @font-face { font-family: Figtree; font-weight: 700; src: url(fonts/Figtree-700.ttf); }
+
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; }
+
+      body {
+        position: relative;
+        font-family: Figtree, sans-serif;
+        background:
+          radial-gradient(60% 55% at 50% 78%, #2a8e9e66 0%, transparent 70%),
+          linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 56px 56px,
+          linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 56px 56px,
+          #0b3744;
+      }
+
+      .brand {
+        position: absolute; top: 64px; left: 0; right: 0;
+        display: flex; flex-direction: column; align-items: center; gap: 18px;
+        color: #fff;
+      }
+      .wordmark { display: flex; align-items: center; gap: 22px; font-size: 92px; font-weight: 700; letter-spacing: -0.02em; }
+      .wordmark svg { width: 96px; height: 96px; }
+      .tagline { font-size: 44px; font-weight: 500; color: #bfe0e4; letter-spacing: -0.01em; }
+
+      .desktop {
+        position: absolute; top: 372px; left: 50%; width: 1080px; transform: translateX(-50%);
+        border-radius: 16px 16px 0 0; overflow: hidden; background: #fff;
+        box-shadow: 0 40px 90px -30px #000000aa, 0 0 0 1px #ffffff22;
+      }
+      .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #eef4f5; border-bottom: 1px solid #0b374414; }
+      .bar i { width: 11px; height: 11px; border-radius: 50%; background: #0b374426; }
+      .url {
+        margin-left: 18px; height: 22px; padding: 0 14px; border-radius: 11px; background: #fff;
+        font-size: 13px; font-weight: 500; color: #56707a; display: flex; align-items: center;
+      }
+      .desktop img { display: block; width: 100%; }
+
+      .phone {
+        position: absolute; top: 540px; width: 236px; aspect-ratio: 390 / 844;
+        border-radius: 40px; border: 9px solid #071f27; overflow: hidden; background: #fff;
+        box-shadow: 0 40px 70px -20px #000000cc, 0 0 0 1px #ffffff1f;
+      }
+      .phone img { display: block; width: 100%; }
+      .phone.left { left: 62px; }
+      .phone.right { right: 62px; }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <div class="wordmark">
+        <!-- Zelio mark, light gradient stops from the app icon (app/icon.svg) -->
+        <svg viewBox="-1 -1 102 102" aria-hidden="true">
+          <defs>
+            <linearGradient id="u" x1="0" y1="70" x2="100" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2e8a90" /><stop offset="0.55" stop-color="#4fb0b0" /><stop offset="1" stop-color="#b8eee8" />
+            </linearGradient>
+            <linearGradient id="l" x1="50" y1="50" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1d6068" /><stop offset="1" stop-color="#6cc4bf" />
+            </linearGradient>
+            <clipPath id="z">
+              <path d="M2 35V22C2 10 12 0 24 0H78C94 0 104 18 95 30L60 65H98V78C98 90 88 100 76 100H22C6 100 -4 82 5 70L40 35Z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#z)">
+            <rect x="-1" y="-1" width="102" height="102" fill="url(#u)" />
+            <path d="M123 -50L250 -50L250 250L-17 150Z" fill="url(#l)" />
+          </g>
+        </svg>
+        Zelio
+      </div>
+      <p class="tagline">Remove backgrounds · Compress photos · Sign PDFs</p>
+    </div>
+
+    <div class="desktop">
+      <div class="bar"><i></i><i></i><i></i><span class="url">zelio.ozonedigiverse.com</span></div>
+      <img src="screens/d-home.jpg" alt="" />
+    </div>
+
+    <div class="phone left"><img src="screens/m-rmbg.jpg" alt="" /></div>
+    <div class="phone right"><img src="screens/m-compress.jpg" alt="" /></div>
+  </body>
+</html>
