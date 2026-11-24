@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/app/components/container";
 import { Reveal } from "@/app/components/reveal";
-import { ProjectCover } from "@/app/components/project-cover";
 import {
   projects,
   getProject,
@@ -108,12 +107,14 @@ export default async function ProjectPage({
           </Reveal>
         </div>
 
-        {/* Hero visual */}
-        <Reveal delay={0.16}>
-          <div className="mt-12 overflow-hidden rounded-[var(--radius-card)] ring-1 ring-black/5">
-            <Hero project={project} />
-          </div>
-        </Reveal>
+        {/* Hero visual: only for projects that have something real to show */}
+        {(project.thumbnail || project.cover) && (
+          <Reveal delay={0.16}>
+            <div className="mt-12 overflow-hidden rounded-[var(--radius-card)] ring-1 ring-black/5">
+              <Hero project={project} />
+            </div>
+          </Reveal>
+        )}
 
         <div>
           {/* Numbers */}
@@ -354,7 +355,7 @@ function TechList({ tech }: { tech: string[] }) {
   );
 }
 
-/** Designed thumbnail if there is one, else the raw cover in a frame, else the placeholder. */
+/** Designed thumbnail if there is one, else the raw cover in a frame. */
 function Hero({ project }: { project: Project }) {
   if (project.thumbnail) {
     return (
@@ -369,22 +370,20 @@ function Hero({ project }: { project: Project }) {
       />
     );
   }
-  if (project.cover) {
-    return (
-      <div
-        className="px-6 pt-8 sm:px-10 sm:pt-10"
-        style={{ backgroundColor: accentVar[project.accent] }}
-      >
-        <BrowserShot
-          shot={{ src: project.cover, caption: "" }}
-          project={project}
-          eager
-          flush
-        />
-      </div>
-    );
-  }
-  return <ProjectCover project={project} variant="hero" />;
+  if (!project.cover) return null;
+  return (
+    <div
+      className="px-6 pt-8 sm:px-10 sm:pt-10"
+      style={{ backgroundColor: accentVar[project.accent] }}
+    >
+      <BrowserShot
+        shot={{ src: project.cover, caption: "" }}
+        project={project}
+        eager
+        flush
+      />
+    </div>
+  );
 }
 
 function BrowserShot({
