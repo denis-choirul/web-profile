@@ -401,6 +401,7 @@ export const projects: Project[] = [
   },
   {
     slug: "toko-racing",
+    thumbnail: "/work/toko-racing.png",
     title: "Toko Racing",
     category: "Marketplace",
     accent: "pink",
@@ -408,16 +409,29 @@ export const projects: Project[] = [
     role: "Backend & Infra",
     tagline:
       "An automotive-parts marketplace browsable by model and manufacturer.",
-    summary: "Marketplace for automotive parts, by model and maker",
+    summary: "Auto parts marketplace: one cart, many sellers, one payment",
     tech: ["Laravel", "Filament", "Docker", "VPS"],
     overview:
       "An automotive-parts marketplace with a catalog organized by model and manufacturer, plus ordering, shipping, and payment. Finding the right part is the whole game, so the catalog structure had to be right.",
     contributions: [
       "Built the Laravel API and Filament admin panel.",
       "Designed the catalog model around vehicle model & manufacturer.",
+      "Checkout that splits a multi-store cart into one order and one courier shipment per store, with a single Xendit invoice for the whole cart.",
+      "Xendit and Biteship webhooks that move payments and orders through their statuses and email the buyer; the seller wallet is credited when the buyer confirms.",
+      "Two Filament panels (admin and seller), including seller KYC verification.",
       "Managed the deployment infrastructure.",
     ],
     featured: true,
+    gallery: [
+      {
+        src: "/work/toko-racing/checkout.jpg",
+        caption: "Checkout flow: a cart with items from several stores becomes one payment, plus one order and one shipment per store.",
+      },
+      {
+        src: "/work/toko-racing/lifecycle.jpg",
+        caption: "Payment and order status tracks driven by Xendit and Biteship webhooks, ending in the seller wallet credit.",
+      },
+    ],
     resume: {
       subtitle: "Automotive Marketplace",
       summary:
