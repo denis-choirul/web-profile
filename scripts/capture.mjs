@@ -25,8 +25,9 @@
  *         "upload": ["/abs/or/repo-relative/file.jpg"],    // optional, first file input
  *         "actions": [                      // optional, run in order
  *           { "click": "Compress" },        // button/link by exact visible text
- *           { "fill": "example\\.com", "value": "https://..." },  // input by placeholder regex
+ *           { "fill": "example\\.com", "value": "https://..." },  // input by placeholder/name/type/aria-label regex
  *           { "wait": 5000 },
+ *           { "eval": "localStorage.setItem('k', 'v'); location.reload()" },  // raw JS
  *           { "scrollTo": "Sample results", "offset": 120 }       // heading text regex
  *         ]
  *       }
@@ -113,12 +114,14 @@ const ACTIONS = {
   })()`,
   fill: (a) => `(() => {
     const re = new RegExp(${JSON.stringify(a.fill)});
-    const el = [...document.querySelectorAll("input, textarea")].find((e) => re.test(e.placeholder || ""));
-    if (!el) throw new Error("fill: no input with placeholder " + re);
+    const el = [...document.querySelectorAll("input, textarea")].find((e) =>
+      [e.placeholder, e.name, e.type, e.getAttribute("aria-label")].some((v) => v && re.test(v)));
+    if (!el) throw new Error("fill: no input whose placeholder, name, type, or aria-label matches " + re);
     const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement;
     Object.getOwnPropertyDescriptor(proto.prototype, "value").set.call(el, ${JSON.stringify(a.value ?? "")});
     el.dispatchEvent(new Event("input", { bubbles: true }));
   })()`,
+  eval: (a) => a.eval, // raw JS, e.g. set localStorage before a reload
   scrollTo: (a) => `(() => {
     const re = new RegExp(${JSON.stringify(a.scrollTo)}, "i");
     const el = [...document.querySelectorAll("h1, h2, h3")].find((e) => re.test(e.textContent));

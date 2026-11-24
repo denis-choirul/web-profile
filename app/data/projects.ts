@@ -149,6 +149,73 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "bayarinaja",
+    thumbnail: "/work/bayarinaja.png",
+    title: "Bayarinaja",
+    category: "Point of Sale for F&B",
+    accent: "green",
+    year: "2026",
+    role: "Fullstack Developer (web + APIs), team project",
+    tagline:
+      "A web back office for cafes and restaurants with many outlets, fed by an Android cashier app that keeps selling offline.",
+    summary: "Back office for F&B outlets: sales, stock, menus, and reports",
+    tech: ["Bun", "TypeScript", "Elysia", "Prisma", "PostgreSQL", "TanStack Start", "React"],
+    overview:
+      "Small F&B owners juggle a cashier device, a notebook for stock, and spreadsheets for sales. Bayarinaja gives them one web back office for every outlet: menus and prices per outlet, stock and raw materials, staff, transactions, and sales reports. Sales come in from Android phones running the cashier app (built in Flutter by a teammate), which keeps selling offline and syncs when it is back online. I built the web apps and every API behind them, including the one the cashier app talks to.",
+    contributions: [
+      "Built the owner back office and the internal console in React with TanStack Start, on typed Eden clients generated from the APIs.",
+      "Built three Elysia APIs on Bun (back office, console, and the cashier app's REST API) on one shared business-rule layer.",
+      "Offline-safe sync for the cashier app: every change is idempotent, and money and stock live in append-only ledgers.",
+      "Strict multi-tenant isolation: every query is scoped to the organization and outlet on the server, with Prisma and PostgreSQL.",
+      "Sales, payment, and product reports per outlet, cashier, and period, with Excel export.",
+    ],
+    featured: true,
+    resume: {
+      subtitle: "Multi-outlet Point of Sale for F&B",
+      summary:
+        "Built the web back office, the internal console, and all three APIs for a multi-tenant POS SaaS used by cafes and restaurants: menus and prices per outlet, stock and raw materials, staff, transactions, and sales reports. TypeScript monorepo on Bun with Elysia APIs on one shared business-rule layer, Prisma and PostgreSQL with strict tenant isolation, and offline-safe idempotent sync for the Flutter cashier app.",
+    },
+    gallery: [
+      {
+        src: "/work/bayarinaja/dashboard.jpg",
+        caption: "Owner dashboard: today's sales, money received per payment method, and best sellers across outlets.",
+      },
+      {
+        src: "/work/bayarinaja/reports.jpg",
+        caption: "Sales report for any period, by day, with refunds, discounts, and net sales.",
+      },
+      {
+        src: "/work/bayarinaja/transactions.jpg",
+        caption: "Every transaction from every outlet's cashier phones, filterable by outlet, cashier, and payment.",
+      },
+      {
+        src: "/work/bayarinaja/transaction.jpg",
+        caption: "One transaction: items, QRIS payment, refunds, and a digital receipt link.",
+      },
+      {
+        src: "/work/bayarinaja/products.jpg",
+        caption: "Menu with categories, variants, and add-ons, priced per outlet.",
+      },
+      {
+        src: "/work/bayarinaja/stock.jpg",
+        caption: "Stock per outlet, with stock in and stock out right from the list.",
+      },
+      {
+        src: "/work/bayarinaja/materials.jpg",
+        caption: "Raw materials per outlet: stock in, stock out, and a full history of every change.",
+      },
+      {
+        src: "/work/bayarinaja/cashier-app.jpg",
+        caption: "Outlet setup: download the cashier app, pair a phone, and start selling.",
+      },
+      { src: "/work/bayarinaja/mobile-catalog.jpg", caption: "Cashier catalog", device: "mobile" },
+      { src: "/work/bayarinaja/mobile-variants.jpg", caption: "Variants and add-ons", device: "mobile" },
+      { src: "/work/bayarinaja/mobile-cart.jpg", caption: "Cart with discount", device: "mobile" },
+      { src: "/work/bayarinaja/mobile-qris.jpg", caption: "QRIS payment", device: "mobile" },
+      { src: "/work/bayarinaja/mobile-split-bill.jpg", caption: "Split bill", device: "mobile" },
+    ],
+  },
+  {
     slug: "curva-s",
     cover: "/portfolio/curva-s/dashboard.png",
     title: "Curva-S",

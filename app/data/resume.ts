@@ -19,7 +19,7 @@ const cv = {
   title: "Fullstack Web Developer",
   availability: "Open to remote",
   summary:
-    "Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture with PHP and Laravel (REST APIs, Filament admin panels) and on modern frontends with React, Next.js, and TypeScript. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.",
+    "Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture in PHP and Laravel (REST APIs, Filament admin panels) and in TypeScript (Bun, Elysia, Prisma), and on modern frontends with React, Next.js, and TanStack. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.",
 };
 
 export type Resume = ReturnType<typeof buildResume>;

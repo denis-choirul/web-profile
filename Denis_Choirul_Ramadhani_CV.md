@@ -11,14 +11,14 @@
 
 ## Summary
 
-Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture with PHP and Laravel (REST APIs, Filament admin panels) and on modern frontends with React, Next.js, and TypeScript. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.
+Fullstack web developer with 6+ years building and shipping production web applications end to end. Strong on backend architecture in PHP and Laravel (REST APIs, Filament admin panels) and in TypeScript (Bun, Elysia, Prisma), and on modern frontends with React, Next.js, and TanStack. Comfortable owning the full delivery cycle, from API design and database modeling to containerized deployment on self-managed VPS infrastructure with Docker, Traefik, and CI/CD.
 
 ## Skills
 
-- **Backend:** PHP, Laravel, Livewire, Filament, Go, Java / Spring Boot, REST API design, OOP
-- **Frontend:** JavaScript (ES6+), TypeScript, React, Next.js, TanStack Query, Tailwind CSS, HTML, CSS, Bootstrap, jQuery
-- **Databases & Storage:** PostgreSQL, MySQL, MongoDB, Redis, MinIO
-- **DevOps & Tools:** Docker, Docker Compose, Traefik, nginx, Linux (Ubuntu) VPS, CI/CD (Bitbucket Pipelines, GitHub Actions), Git
+- **Backend:** PHP, Laravel, Livewire, Filament, Go, Bun, Elysia, Java / Spring Boot, REST API design, OOP
+- **Frontend:** JavaScript (ES6+), TypeScript, React, Next.js, TanStack (Start, Router, Query), Tailwind CSS, HTML, CSS, Bootstrap, jQuery
+- **Databases & Storage:** PostgreSQL, MySQL, MongoDB, Prisma, Redis, BullMQ, MinIO
+- **DevOps & Tools:** Docker, Docker Compose, Traefik, nginx, Linux (Ubuntu) VPS, CI/CD (Bitbucket Pipelines, GitHub Actions), Vercel, Turborepo, Git
 
 ## Experience
 
@@ -58,6 +58,10 @@ Fullstack web developer with 6+ years building and shipping production web appli
 - Guided students through web development labs (HTML, CSS, JavaScript), evaluated final projects, and led a team of lab assistants.
 
 ## Selected Projects
+
+### Bayarinaja, Multi-outlet Point of Sale for F&B
+Built the web back office, the internal console, and all three APIs for a multi-tenant POS SaaS used by cafes and restaurants: menus and prices per outlet, stock and raw materials, staff, transactions, and sales reports. TypeScript monorepo on Bun with Elysia APIs on one shared business-rule layer, Prisma and PostgreSQL with strict tenant isolation, and offline-safe idempotent sync for the Flutter cashier app.
+**Tech:** Bun, TypeScript, Elysia, Prisma, PostgreSQL, TanStack Start, React
 
 ### Curva-S, Construction Project Management Platform
 Led backend and database design for an ERP-style platform managing segmented construction projects: project and prospectus control, BoQ/RAB estimation, tendering, manpower payroll, subcontractor and supplier management, and material warehouse tracking. Set coding standards, ran PR reviews, and owned the database schema as backend lead.

@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  Bayarinaja card thumbnail, 1600x1000 (16:10). Render with `pnpm thumbnails bayarinaja`.
+  The web back office leads (screens/d-dashboard.jpg, captured by
+  `pnpm capture bayarinaja dashboard` from the seeded Kopi Dev demo); the Android
+  cashier supports it (screens/m-catalog.jpg, from the Flutter app's own
+  docs/screenshots/p1, dummy data). The receipt lines are that app's cart in
+  p1/06-keranjang-total: total Rp65.205, paid by QRIS.
+  Brand: teal oklch(0.51 0.09 186) ~ #00786f, logo.png from apps/web/public,
+  Plus Jakarta Sans (OFL, fonts/).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Jakarta; font-weight: 200 800; src: url(fonts/PlusJakartaSans-latin.woff2); }
+
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; }
+
+      body {
+        position: relative;
+        font-family: Jakarta, sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(55% 65% at 75% 45%, #1fb59a55 0%, transparent 70%),
+          linear-gradient(145deg, #0b5f58 0%, #063b37 100%);
+      }
+
+      .head { position: absolute; left: 84px; top: 76px; display: flex; align-items: center; gap: 22px; font-size: 84px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+      .logo { width: 100px; height: 100px; padding: 16px; border-radius: 26px; background: #fff; box-shadow: 0 18px 40px -16px #0009; }
+      .logo img { display: block; width: 100%; height: 100%; }
+
+      .headline { position: absolute; left: 84px; bottom: 96px; font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }
+      .headline span { color: #7fe3c9; }
+      .sub { margin-top: 22px; font-size: 36px; font-weight: 500; color: #b5dcd4; letter-spacing: -0.01em; }
+
+      .browser {
+        position: absolute; left: 690px; top: 150px; width: 980px;
+        border-radius: 18px 0 0 18px; overflow: hidden; background: #fff;
+        box-shadow: 0 60px 100px -40px #000d, 0 0 0 1px #ffffff26;
+      }
+      .bar { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #e9f1ef; }
+      .bar i { width: 12px; height: 12px; border-radius: 50%; background: #0b5f5833; }
+      .url { margin-left: 18px; height: 24px; padding: 0 16px; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: #4f6b66; display: flex; align-items: center; }
+      .browser img { display: block; width: 100%; }
+
+      .phone {
+        position: absolute; left: 1325px; top: 500px; width: 215px; aspect-ratio: 1080 / 2400;
+        border-radius: 34px; border: 9px solid #04221f; overflow: hidden; background: #fff;
+        transform: rotate(5deg);
+        box-shadow: 0 50px 80px -24px #000d, 0 0 0 1px #ffffff26;
+      }
+      .phone img { display: block; width: 100%; }
+
+      .receipt {
+        position: absolute; left: 625px; top: 490px; width: 310px; padding: 26px 26px 38px;
+        background: #fffdf7; color: #1d2a28; transform: rotate(-4deg);
+        font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 17px; line-height: 1.5;
+        box-shadow: 0 50px 80px -30px #000c;
+        /* torn bottom edge */
+        --t: 11px;
+        mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--t)) 100%;
+      }
+      .receipt h3 { font-family: Jakarta, sans-serif; font-size: 25px; font-weight: 800; text-align: center; letter-spacing: -0.02em; }
+      .receipt .muted { color: #6f7b78; text-align: center; font-size: 15px; }
+      .receipt hr { border: 0; border-top: 2px dashed #c9cfcc; margin: 12px 0; }
+      .row { display: flex; justify-content: space-between; gap: 10px; }
+      .total { font-family: Jakarta, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -0.02em; }
+      .paid {
+        margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 8px; border-radius: 10px; background: #e3f7ef; color: #0a7a5f;
+        font-family: Jakarta, sans-serif; font-size: 20px; font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head"><span class="logo"><img src="logo.png" alt="" /></span>Bayarinaja</div>
+    <div class="headline">
+      Every outlet,<br /><span>one back office.</span>
+      <p class="sub">Sales · Stock · Menu · Reports</p>
+    </div>
+
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">bayarinaja · back office</span></div>
+      <img src="screens/d-dashboard.jpg" alt="" />
+    </div>
+
+    <div class="phone"><img src="screens/m-catalog.jpg" alt="" /></div>
+
+    <div class="receipt">
+      <h3>Kopi Dev</h3>
+      <p class="muted">Kalibata · Dine in</p>
+      <hr />
+      <div class="row"><span>Kopi Susu Aren</span><span>31.000</span></div>
+      <div class="row"><span>2x Espresso</span><span>30.000</span></div>
+      <div class="row"><span>Es Teh Manis</span><span>8.000</span></div>
+      <hr />
+      <div class="row"><span>Member 10%</span><span>-6.900</span></div>
+      <div class="row"><span>Service</span><span>3.105</span></div>
+      <hr />
+      <div class="row total"><span>Total</span><span>Rp65.205</span></div>
+      <div class="paid">✓ Paid with QRIS</div>
+    </div>
+  </body>
+</html>

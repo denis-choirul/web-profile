@@ -1,0 +1,125 @@
+{
+  "project": "/path/to/app (apps/web + apps/web-api only)",
+  "start": "Never use the repo's .env (it points at production). Copy the dev DB to bayarinaja_showcase in the dev Postgres (127.0.0.1:55432), shift the Kopi Dev order timestamps so the last day is today, then run apps/web-api and apps/web (vite, :4500) with .env.example values + DATABASE_URL=.../bayarinaja_showcase. Dates in the report shots are fixed to that shift. Login: seeded owner@kopidev.local (apps/console-api/src/cli/seed-dev.ts). Mobile screens are copied from bayarin_app/docs/screenshots/p1 (Flutter app), not captured.",
+  "baseUrl": "http://localhost:4500",
+  "shots": [
+    {
+      "name": "login",
+      "path": "/login",
+      "viewport": "desktop",
+      "settle": 8000,
+      "actions": [
+        {
+          "wait": 6000
+        },
+        {
+          "fill": "^email$",
+          "value": "owner@kopidev.local"
+        },
+        {
+          "fill": "^password$",
+          "value": "dev-password-123"
+        },
+        {
+          "click": "Masuk"
+        },
+        {
+          "wait": 4000
+        }
+      ],
+      "out": [
+        ".captures/bayarinaja-login.jpg"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "path": "/",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "thumbnails/bayarinaja/screens/d-dashboard.jpg",
+        "public/work/bayarinaja/dashboard.jpg"
+      ]
+    },
+    {
+      "name": "reports",
+      "path": "/reports?from=2026-11-11&to=2026-11-24&groupBy=day",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/reports.jpg"
+      ]
+    },
+    {
+      "name": "transactions",
+      "path": "/transactions?from=2026-11-11&to=2026-11-24",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/transactions.jpg"
+      ]
+    },
+    {
+      "name": "transaction",
+      "path": "/transactions/01a1d464-ba47-7785-8184-d86de3f28031",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/transaction.jpg"
+      ]
+    },
+    {
+      "name": "products",
+      "path": "/products",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/products.jpg"
+      ]
+    },
+    {
+      "name": "outlet",
+      "path": "/",
+      "viewport": "desktop",
+      "settle": 10000,
+      "actions": [
+        {
+          "eval": "localStorage.setItem('bayarin:outlet:01900000-0000-7000-8000-000000000001', '01a1d464-ac48-72a3-b05e-88cd8c971627'); location.reload()"
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "out": [
+        ".captures/bayarinaja-outlet.jpg"
+      ]
+    },
+    {
+      "name": "stock",
+      "path": "/stock",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/stock.jpg"
+      ]
+    },
+    {
+      "name": "materials",
+      "path": "/stock?view=materials",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/materials.jpg"
+      ]
+    },
+    {
+      "name": "cashier-app",
+      "path": "/cashier-app",
+      "viewport": "desktop",
+      "settle": 10000,
+      "out": [
+        "public/work/bayarinaja/cashier-app.jpg"
+      ]
+    }
+  ]
+}
