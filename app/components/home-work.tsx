@@ -1,58 +1,54 @@
-"use client";
-
-import { useRef, useState } from "react";
+import Link from "next/link";
 import { Reveal } from "@/app/components/reveal";
 import { WorkCard } from "@/app/components/work-card";
-import { cn } from "@/app/lib/cn";
 import { projects } from "@/app/data/projects";
 
-/** Cards shown before "Show more". Order comes from app/data/projects.ts. */
-const INITIAL = 4;
-
 /**
- * Every project on Home: the first few up front, the rest behind "Show more"
- * (same pattern as the experience timeline).
+ * Projects on Home, in two tiers. Showcased projects (a designed thumbnail and
+ * a gallery of real screens) get a card. The rest, which can't be shown
+ * running, are a compact text list below. Order comes from app/data/projects.ts;
+ * adding a `thumbnail` there moves a project up to the cards.
  */
 export function HomeWork() {
-  const [expanded, setExpanded] = useState(false);
-  const topRef = useRef<HTMLDivElement>(null);
-  const shown = expanded ? projects : projects.slice(0, INITIAL);
-  const hidden = projects.length - INITIAL;
-
-  const toggle = () => {
-    // when collapsing, bring the grid back into view instead of leaving the
-    // reader stranded far below it
-    if (expanded) topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setExpanded(!expanded);
-  };
+  const showcased = projects.filter((p) => p.thumbnail);
+  const more = projects.filter((p) => !p.thumbnail);
 
   return (
-    <div ref={topRef} className="scroll-mt-24">
+    <div>
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-        {shown.map((project, i) => (
+        {showcased.map((project, i) => (
           <Reveal key={project.slug} delay={(i % 2) * 0.08}>
             <WorkCard project={project} />
           </Reveal>
         ))}
       </div>
 
-      {hidden > 0 && (
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={toggle}
-            aria-expanded={expanded}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink/[0.05]"
-          >
-            {expanded ? "Show less" : `Show ${hidden} more`}
-            <span
-              aria-hidden="true"
-              className={cn("transition-transform", expanded && "rotate-180")}
-            >
-              ↓
-            </span>
-          </button>
-        </div>
+      {more.length > 0 && (
+        <Reveal>
+          <h3 className="mt-16 font-display text-lg font-semibold tracking-tight text-ink">
+            More work
+          </h3>
+          <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+            {more.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="group flex flex-col gap-1 py-4 transition-colors sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-display text-base font-semibold tracking-tight text-ink sm:w-40 sm:shrink-0">
+                    {project.title}
+                  </span>
+                  <span className="text-[15px] leading-snug text-text/85 sm:flex-1">
+                    {project.summary}
+                  </span>
+                  <span className="text-xs text-text-muted sm:w-52 sm:shrink-0 sm:text-right">
+                    {project.category} · {project.year}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       )}
     </div>
   );
