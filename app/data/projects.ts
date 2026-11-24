@@ -1,3 +1,5 @@
+import type { Screenshot } from "@/app/data/portfolio";
+
 export type Accent =
   | "purple"
   | "teal"
@@ -17,16 +19,104 @@ export type Project = {
   role: string;
   /** one-liner for cards */
   tagline: string;
+  /** what it is, in one short line (~60 chars), shown under the Home card */
+  summary: string;
   tech: string[];
   /** case-study body */
   overview: string;
   contributions: string[];
   featured?: boolean;
+  /** Real screenshot under /public used as the card cover. Without one, the
+   * card falls back to the colored placeholder cover. */
+  cover?: string;
+  /**
+   * Designed card thumbnail, 16:10 (e.g. 1600x1000), under /public. Used on
+   * the Home work cards; until it exists the card shows `cover` instead.
+   */
+  thumbnail?: string;
+  /** Screens shown on the case study page, in order. */
+  gallery?: Screenshot[];
+  /** Live site, if public */
+  url?: string;
+  /** Listed under "Selected Projects" on the CV when present. */
+  resume?: {
+    /** e.g. "Construction Project Management Platform" */
+    subtitle: string;
+    summary: string;
+  };
 };
 
 export const projects: Project[] = [
   {
+    slug: "zelio",
+    cover: "/portfolio/zelio/home.png",
+    thumbnail: "/work/zelio.png",
+    url: "https://zelio.ozonedigiverse.com/",
+    title: "Zelio",
+    category: "Image & PDF Toolkit",
+    accent: "teal",
+    year: "2026",
+    role: "Solo: design, engineering & SEO",
+    tagline:
+      "40+ image and PDF tools that run entirely in the browser. Your files never leave your device.",
+    summary: "40+ tools to compress photos, remove backgrounds, and sign PDFs",
+    tech: ["Next.js", "TypeScript", "WebGPU", "WebAssembly"],
+    overview:
+      "Everyday admin tasks like shrinking a photo for a job application or merging scanned PDFs usually mean uploading ID cards to unknown servers. Zelio moves all of the processing onto the user's device: images, PDFs, and even AI background removal run client-side with WebGPU and WebAssembly, so there is no upload, no account, and no watermark.",
+    contributions: [
+      "Designed and built the whole product solo, from UI to SEO.",
+      "On-device AI background removal: an ONNX model on WebGPU with a WASM fallback, running in a self-healing Web Worker.",
+      "Client-side PDF pipeline (merge, split, compress, sign, convert) with pdf-lib, pdf.js, and WebAssembly.",
+      "One prerendered, bilingual landing page per search intent, so each of the 40+ tools can rank on its own.",
+    ],
+    featured: true,
+    gallery: [
+      {
+        src: "/work/zelio/remove-background.jpg",
+        caption: "AI background removal with a before/after slider. The model runs on the device, nothing is uploaded.",
+      },
+      {
+        src: "/work/zelio/compress.jpg",
+        caption: "Batch compression: three photos, about 85% smaller each, downloaded one by one or as a ZIP.",
+      },
+      {
+        src: "/work/zelio/qr-code.jpg",
+        caption: "QR code generator with ready-made looks, colour contrast checks, and PNG, SVG, or JPG export.",
+      },
+      {
+        src: "/work/zelio/tools.jpg",
+        caption: "Popular tasks up front: passport photos, 200 KB uploads, JPG to PDF, signatures.",
+      },
+      { src: "/work/zelio/mobile-home.jpg", caption: "Home", device: "mobile" },
+      { src: "/work/zelio/mobile-remove-background.jpg", caption: "Background removal samples", device: "mobile" },
+      { src: "/work/zelio/mobile-compress.jpg", caption: "Compression presets", device: "mobile" },
+    ]
+  },
+  {
+    slug: "effima",
+    cover: "/portfolio/effima/dashboard.png",
+    title: "Effima",
+    category: "HR Management System",
+    accent: "blue",
+    year: "2026",
+    role: "Fullstack Developer",
+    tagline:
+      "One HR platform for the whole employee lifecycle: hiring, attendance, approvals, payroll, and training.",
+    summary: "HR platform from hiring to payroll, in one place",
+    tech: ["Laravel", "Filament", "Livewire", "REST API"],
+    overview:
+      "The client ran HR across spreadsheets, chat approvals, and separate tools per branch. Effima brings it into a single admin platform: organization structure, recruitment, attendance, leave and overtime with approval flows, payroll, and a built-in LMS, scoped per company and branch.",
+    contributions: [
+      "Multi-level approval workflows for leave, overtime, and assignments, with real-time notifications over WebSockets.",
+      "Payroll engine covering salary components, allowances, deductions, overtime, and statutory items (BPJS, PPh 21).",
+      "GPS-based attendance through a REST API consumed by the mobile app.",
+      "Granular roles and permissions per company and branch, with a company switcher for group-level admins.",
+    ],
+    featured: true,
+  },
+  {
     slug: "curva-s",
+    cover: "/portfolio/curva-s/dashboard.png",
     title: "Curva-S",
     category: "Construction ERP",
     accent: "purple",
@@ -34,6 +124,7 @@ export const projects: Project[] = [
     role: "Backend Lead",
     tagline:
       "An ERP-style platform that keeps big, segmented construction projects from drifting off the rails.",
+    summary: "ERP that keeps big construction projects on track",
     tech: ["Laravel", "PostgreSQL", "REST API"],
     overview:
       "Construction projects are messy: budgets, manpower, subcontractors, and warehouses all moving at once. Curva-S pulls it into one platform covering project and prospectus control, BoQ/RAB estimation, tendering, payroll, subcontractor and supplier management, and material warehouse tracking.",
@@ -44,6 +135,30 @@ export const projects: Project[] = [
       "Built RESTful APIs with standardized responses, auth, and error handling.",
     ],
     featured: true,
+    resume: {
+      subtitle: "Construction Project Management Platform",
+      summary:
+        "Led backend and database design for an ERP-style platform managing segmented construction projects: project and prospectus control, BoQ/RAB estimation, tendering, manpower payroll, subcontractor and supplier management, and material warehouse tracking. Set coding standards, ran PR reviews, and owned the database schema as backend lead.",
+    },
+  },
+  {
+    slug: "paketur",
+    cover: "/portfolio/paketur/home.png",
+    title: "Paketur",
+    category: "Tour Marketplace",
+    accent: "yellow",
+    year: "2025",
+    role: "Backend",
+    tagline:
+      "A marketplace connecting tour agencies with travelers, payments included.",
+    summary: "Marketplace for booking tours with local agencies",
+    tech: ["Laravel", "REST API"],
+    overview:
+      "Paketur connects tour agencies with travelers, supporting tour creation, booking, and in-app payment. A two-sided marketplace where the booking flow needs to feel effortless.",
+    contributions: [
+      "Built the backend API powering the marketplace.",
+      "Implemented tour creation, booking, and in-app payment flows.",
+    ],
   },
   {
     slug: "grobax",
@@ -54,6 +169,7 @@ export const projects: Project[] = [
     role: "Backend & Infra",
     tagline:
       "A supply-chain platform wiring suppliers, resellers, and end users into one flow.",
+    summary: "Supply chain platform linking suppliers and resellers",
     tech: ["Laravel", "Filament", "Docker", "Traefik", "VPS"],
     overview:
       "Grobax connects suppliers with end users and resellers, covering purchase orders, supply requests, warehouse and factory flow, delivery, and payment. The kind of system where the admin panel matters as much as the API.",
@@ -63,6 +179,11 @@ export const projects: Project[] = [
       "Modeled the order-to-delivery lifecycle across multiple party types.",
     ],
     featured: true,
+    resume: {
+      subtitle: "Supply Chain Platform",
+      summary:
+        "Built the backend API and Filament admin panel for a platform connecting suppliers with end users and resellers, covering purchase orders, supply requests, warehouse and factory flow, delivery, and payment. Owned production infrastructure with Docker and Traefik on a self-managed VPS.",
+    },
   },
   {
     slug: "mazaraat",
@@ -73,6 +194,7 @@ export const projects: Project[] = [
     role: "Fullstack",
     tagline:
       "A full ERP for dairy & livestock ops, from barns to milk production to feed.",
+    summary: "ERP for dairy farms, from barn to milk production",
     tech: ["Go", "Next.js", "React"],
     overview:
       "Running a dairy farm means tracking a lot of living, moving things. Mazaraat handles livestock and barn management, milk production, health and vaccination records, weight tracking, and feed management, all in one place.",
@@ -82,6 +204,11 @@ export const projects: Project[] = [
       "Designed the domain model for livestock lifecycle and production data.",
     ],
     featured: true,
+    resume: {
+      subtitle: "Dairy Farm ERP",
+      summary:
+        "Built a fullstack ERP for dairy and livestock operations: livestock and barn management, milk production, health and vaccination records, weight tracking, and feed management. Developed the Go backend and the Next.js and React frontend.",
+    },
   },
   {
     slug: "syifa",
@@ -92,6 +219,7 @@ export const projects: Project[] = [
     role: "Backend",
     tagline:
       "Hospital HR done right: leave, overtime, and payroll, with a mobile app riding on top.",
+    summary: "Hospital HR for leave, overtime, and payroll",
     tech: ["Laravel", "Filament", "REST API"],
     overview:
       "A hospital HR system handling leave, overtime, and payroll. The web side runs on Filament, while a mobile app talks to the same data through a clean REST API.",
@@ -101,6 +229,11 @@ export const projects: Project[] = [
       "Implemented payroll and attendance logic with audit-friendly records.",
     ],
     featured: true,
+    resume: {
+      subtitle: "Hospital HR System",
+      summary:
+        "Built the Laravel backend and Filament admin panel for a hospital HR system handling leave, overtime, and payroll, exposing REST APIs consumed by the mobile app.",
+    },
   },
   {
     slug: "star-winner",
@@ -111,6 +244,7 @@ export const projects: Project[] = [
     role: "Frontend",
     tagline:
       "A learning & assessment platform with a question bank, timed tests, and progress tracking.",
+    summary: "Learning platform with question banks and timed tests",
     tech: ["Next.js", "React", "TypeScript"],
     overview:
       "An EdTech platform for learning and assessment, with a question bank, timed tests, interactive practice, and student progress tracking. The frontend has to stay fast and fair under exam conditions.",
@@ -120,6 +254,11 @@ export const projects: Project[] = [
       "Wired up student progress tracking and result views.",
     ],
     featured: true,
+    resume: {
+      subtitle: "EdTech Assessment Platform",
+      summary:
+        "Developed the Next.js frontend for a learning and assessment platform featuring a question bank, timed tests, interactive practice, and student progress tracking.",
+    },
   },
   {
     slug: "toko-racing",
@@ -130,6 +269,7 @@ export const projects: Project[] = [
     role: "Backend & Infra",
     tagline:
       "An automotive-parts marketplace browsable by model and manufacturer.",
+    summary: "Marketplace for automotive parts, by model and maker",
     tech: ["Laravel", "Filament", "Docker", "VPS"],
     overview:
       "An automotive-parts marketplace with a catalog organized by model and manufacturer, plus ordering, shipping, and payment. Finding the right part is the whole game, so the catalog structure had to be right.",
@@ -139,23 +279,11 @@ export const projects: Project[] = [
       "Managed the deployment infrastructure.",
     ],
     featured: true,
-  },
-  {
-    slug: "paketur",
-    title: "Paketur",
-    category: "Tour Marketplace",
-    accent: "yellow",
-    year: "2022",
-    role: "Backend",
-    tagline:
-      "A marketplace connecting tour agencies with travelers, payments included.",
-    tech: ["Laravel", "REST API"],
-    overview:
-      "Paketur connects tour agencies with travelers, supporting tour creation, booking, and in-app payment. A two-sided marketplace where the booking flow needs to feel effortless.",
-    contributions: [
-      "Built the backend API powering the marketplace.",
-      "Implemented tour creation, booking, and in-app payment flows.",
-    ],
+    resume: {
+      subtitle: "Automotive Marketplace",
+      summary:
+        "Built the Laravel API and Filament admin panel for an automotive-parts marketplace with catalog by model and manufacturer, ordering, shipping, and payment, and managed the deployment infrastructure.",
+    },
   },
   {
     slug: "event-racing",
@@ -166,6 +294,7 @@ export const projects: Project[] = [
     role: "Fullstack",
     tagline:
       "Racing-event management done end to end: registrations, ticket sales, lap times, and reports.",
+    summary: "Racing events, from rider sign-up to lap times",
     tech: ["Laravel", "React"],
     overview:
       "A fullstack app for managing racing events: rider registration and management, spectator ticket sales, lap-time records, and reporting. Race day is unforgiving, so the data has to be right in real time.",
@@ -174,6 +303,11 @@ export const projects: Project[] = [
       "Implemented rider registration, ticketing, and lap-time records.",
       "Built reporting for organizers.",
     ],
+    resume: {
+      subtitle: "Racing Event Management",
+      summary:
+        "Built a fullstack application for managing racing events: rider registration and management, spectator ticket sales, lap-time records, and reporting.",
+    },
   },
 ];
 

@@ -35,7 +35,7 @@ export default function LabPage() {
             <p className="mx-auto mt-3 max-w-md text-text-muted">
               I&apos;m tinkering on a few things, and they&apos;ll show up here soon.
               In the meantime, the production work is over on{" "}
-              <Link href="/work" className="text-ink underline underline-offset-4">
+              <Link href="/#work" className="text-ink underline underline-offset-4">
                 the work page
               </Link>
               .

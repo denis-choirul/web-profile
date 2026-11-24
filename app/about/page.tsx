@@ -1,92 +1,15 @@
 import type { Metadata } from "next";
-import type { IconType } from "react-icons";
-import {
-  SiPhp,
-  SiLaravel,
-  SiLivewire,
-  SiFilament,
-  SiGo,
-  SiSpringboot,
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiNextdotjs,
-  SiReactquery,
-  SiTailwindcss,
-  SiBootstrap,
-  SiPostgresql,
-  SiMysql,
-  SiMongodb,
-  SiRedis,
-  SiMinio,
-  SiDocker,
-  SiTraefikproxy,
-  SiNginx,
-  SiLinux,
-  SiGit,
-} from "react-icons/si";
 import { Container } from "@/app/components/container";
 import { Reveal } from "@/app/components/reveal";
 import { SectionHeading } from "@/app/components/section-heading";
 import { site } from "@/app/data/site";
+import { education } from "@/app/data/education";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Denis Choirul Ramadhani, fullstack developer with 6+ years across backend, frontend, and self-managed infra.",
 };
-
-type Skill = { name: string; Icon?: IconType };
-
-const skills: { group: string; items: Skill[] }[] = [
-  {
-    group: "Backend",
-    items: [
-      { name: "PHP", Icon: SiPhp },
-      { name: "Laravel", Icon: SiLaravel },
-      { name: "Livewire", Icon: SiLivewire },
-      { name: "Filament", Icon: SiFilament },
-      { name: "Go", Icon: SiGo },
-      { name: "Java / Spring Boot", Icon: SiSpringboot },
-      { name: "REST API design" },
-      { name: "OOP" },
-    ],
-  },
-  {
-    group: "Frontend",
-    items: [
-      { name: "JavaScript (ES6+)", Icon: SiJavascript },
-      { name: "TypeScript", Icon: SiTypescript },
-      { name: "React", Icon: SiReact },
-      { name: "Next.js", Icon: SiNextdotjs },
-      { name: "TanStack Query", Icon: SiReactquery },
-      { name: "Tailwind CSS", Icon: SiTailwindcss },
-      { name: "Bootstrap", Icon: SiBootstrap },
-    ],
-  },
-  {
-    group: "Databases & Storage",
-    items: [
-      { name: "PostgreSQL", Icon: SiPostgresql },
-      { name: "MySQL", Icon: SiMysql },
-      { name: "MongoDB", Icon: SiMongodb },
-      { name: "Redis", Icon: SiRedis },
-      { name: "MinIO", Icon: SiMinio },
-    ],
-  },
-  {
-    group: "DevOps & Tools",
-    items: [
-      { name: "Docker", Icon: SiDocker },
-      { name: "Docker Compose", Icon: SiDocker },
-      { name: "Traefik", Icon: SiTraefikproxy },
-      { name: "nginx", Icon: SiNginx },
-      { name: "Linux (Ubuntu) VPS", Icon: SiLinux },
-      { name: "CI/CD" },
-      { name: "Git", Icon: SiGit },
-    ],
-  },
-];
 
 const stats = [
   { value: "6", label: "Years experience" },
@@ -110,19 +33,6 @@ const bio: {
     external: true,
   },
   { label: "Email", value: site.email, href: site.socials.email },
-];
-
-const education = [
-  {
-    degree: "B.Tech, Informatics",
-    school: "Universitas AMIKOM Yogyakarta",
-    period: "Jul 2020 - Aug 2022",
-  },
-  {
-    degree: "Associate's Degree, Informatics",
-    school: "Universitas AMIKOM Yogyakarta",
-    period: "Sep 2017 - May 2020",
-  },
 ];
 
 export default function AboutPage() {
@@ -195,37 +105,6 @@ export default function AboutPage() {
             ))}
           </div>
         </Reveal>
-
-        {/* Skills */}
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionHeading size="sm">Skills</SectionHeading>
-          </Reveal>
-          <div className="mt-8 divide-y divide-ink/10">
-            {skills.map((col, i) => (
-              <Reveal key={col.group} delay={Math.min(i * 0.05, 0.2)}>
-                <div className="flex flex-col gap-2 py-5 sm:flex-row sm:items-start sm:gap-6">
-                  <p className="shrink-0 text-xs font-medium uppercase tracking-wider text-text-muted sm:w-40 sm:pt-1.5">
-                    {col.group}
-                  </p>
-                  <ul className="flex flex-1 flex-wrap gap-1.5">
-                    {col.items.map((item) => (
-                      <li
-                        key={item.name}
-                        className="flex items-center gap-1.5 rounded-full bg-ink/[0.06] px-2.5 py-1 text-sm text-ink/85"
-                      >
-                        {item.Icon && (
-                          <item.Icon className="size-3.5 shrink-0 text-ink/55" />
-                        )}
-                        {item.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
         {/* Education */}
         <section className="py-12 sm:py-16">

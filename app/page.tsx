@@ -2,58 +2,9 @@ import Link from "next/link";
 import { Container } from "@/app/components/container";
 import { Reveal } from "@/app/components/reveal";
 import { SectionHeading } from "@/app/components/section-heading";
-import { ServiceCard, type Service } from "@/app/components/service-card";
-import { WorkCard } from "@/app/components/work-card";
-import { TechMarquee } from "@/app/components/tech-marquee";
+import { HomeWork } from "@/app/components/home-work";
+import { TechStack } from "@/app/components/tech-stack";
 import { HomeExperience } from "@/app/components/home-experience";
-import { projects, type Project } from "@/app/data/projects";
-
-const selectedWork: Project[] = ["mazaraat", "curva-s", "star-winner"]
-  .map((slug) => projects.find((p) => p.slug === slug))
-  .filter((p): p is Project => p !== undefined);
-
-const services: (Service & { span: string })[] = [
-  {
-    kind: "backend",
-    accent: "teal",
-    eyebrow: "Backend",
-    title: "APIs & Services",
-    blurb:
-      "REST APIs, auth, and business logic built to last, mostly in Laravel and Go.",
-    tags: ["Laravel", "Go", "REST"],
-    span: "lg:col-span-2",
-  },
-  {
-    kind: "frontend",
-    accent: "purple",
-    eyebrow: "Frontend",
-    title: "Web Interfaces",
-    blurb:
-      "Typed, responsive UIs with React and Next.js that feel quick and look sharp.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
-    span: "lg:col-span-3",
-  },
-  {
-    kind: "infra",
-    accent: "orange",
-    eyebrow: "Infra & DevOps",
-    title: "Ship & Run",
-    blurb:
-      "Containerized deploys on self managed VPS with Docker, Traefik, and CI/CD.",
-    tags: ["Docker", "Traefik", "nginx", "CI/CD"],
-    span: "lg:col-span-3",
-  },
-  {
-    kind: "data",
-    accent: "blue",
-    eyebrow: "Data",
-    title: "Databases & Storage",
-    blurb:
-      "Schema design and data modeling across SQL and NoSQL, tuned for real load.",
-    tags: ["PostgreSQL", "Redis", "MongoDB", "MinIO"],
-    span: "lg:col-span-2",
-  },
-];
 
 export default function Home() {
   return (
@@ -69,17 +20,21 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-text/75">
-              I build it, ship it, and keep it alive.
+              I build web products end to end, from the database schema to the
+              server it runs on. Then I keep them alive.
             </p>
           </Reveal>
           <Reveal delay={0.18}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-              <Link
-                href="/work"
-                className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink-soft"
+              {/* Plain <a>: a file download, not a page navigation */}
+              <a
+                href="/resume.pdf"
+                download="Denis-Choirul-Ramadhani-Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink-soft"
               >
-                View work
-              </Link>
+                Download resume
+                <span aria-hidden="true">↓</span>
+              </a>
               <Link
                 href="/contact"
                 className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-ink-soft"
@@ -97,51 +52,31 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* What I do */}
-      <Container className="py-12 sm:py-16">
-        <Reveal>
-          <SectionHeading size="sm">What I do</SectionHeading>
-          <p className="mt-3 max-w-3xl text-text-muted">
-            I build and run web products end to end. Here&apos;s where I&apos;m
-            strongest, from the database
-            <br />
-            all the way to the deploy.
-          </p>
-        </Reveal>
+      {/* Work: every project; the nav's "Work" links to #work */}
+      <section id="work" className="scroll-mt-20">
+        <Container className="py-12 sm:py-16">
+          <Reveal>
+            <SectionHeading size="sm">Work</SectionHeading>
+            <p className="mt-3 max-w-lg text-text-muted">
+              Things I&apos;ve shipped end to end, from the schema to the server
+              they run on.
+            </p>
+          </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {services.map((service, i) => (
-            <Reveal
-              key={service.title}
-              delay={(i % 2) * 0.08}
-              className={service.span}
-            >
-              <ServiceCard service={service} />
-            </Reveal>
-          ))}
-        </div>
-      </Container>
+          <div className="mt-10">
+            <HomeWork />
+          </div>
+        </Container>
+      </section>
 
       {/* Work experience */}
       <Container className="py-12 sm:py-16">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <SectionHeading size="sm">Experience</SectionHeading>
-              <p className="mt-3 max-w-lg text-text-muted">
-                Six-plus years building and running production web apps, mostly
-                backend.
-              </p>
-            </div>
-            <a
-              href="/Denis_Choirul_Ramadhani_CV.pdf"
-              download="Denis-Choirul-Ramadhani-Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink-soft"
-            >
-              Download Resume
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <SectionHeading size="sm">Experience</SectionHeading>
+          <p className="mt-3 max-w-lg text-text-muted">
+            Six-plus years building and running production web apps, mostly
+            backend.
+          </p>
         </Reveal>
         <Reveal delay={0.08}>
           <div className="mt-10">
@@ -150,42 +85,17 @@ export default function Home() {
         </Reveal>
       </Container>
 
-      {/* Tech stack (logos only) */}
-      <Container className="py-8 sm:py-10">
-        <Reveal>
-          <TechMarquee />
-        </Reveal>
-      </Container>
-
-      {/* Selected work */}
+      {/* Tech stack */}
       <Container className="py-12 sm:py-16">
         <Reveal>
-          <SectionHeading size="sm">Featured Work</SectionHeading>
+          <SectionHeading size="sm">Tech Stack</SectionHeading>
           <p className="mt-3 max-w-lg text-text-muted">
-            A few things I&apos;ve shipped end to end, from the schema to the
-            server they run on.
+            What I reach for, from the database all the way to the deploy.
           </p>
         </Reveal>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {selectedWork.map((project, i) => (
-            <Reveal key={project.slug} delay={(i % 3) * 0.08}>
-              <WorkCard project={project} />
-            </Reveal>
-          ))}
+        <div className="mt-10">
+          <TechStack />
         </div>
-
-        <Reveal>
-          <div className="mt-10">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 text-ink transition-colors hover:text-ink-soft"
-            >
-              View all work
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </Reveal>
       </Container>
 
       {/* Closing CTA */}
