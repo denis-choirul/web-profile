@@ -153,7 +153,7 @@ link that cycles to the following project.
 
 All 8 projects (the first 6 are `featured`):
 
-### 1. Curva-S - Construction ERP (purple, 2023, Backend Lead) *featured*
+### 1. Curva-S - Construction ERP (purple, 2026, Backend Lead) *featured*
 - Stack: Laravel, PostgreSQL, REST API
 - Tagline: An ERP-style platform that keeps big, segmented construction projects from drifting off the rails.
 - Overview: Construction projects are messy: budgets, manpower, subcontractors, and warehouses all moving at once. Curva-S pulls it into one platform covering project and prospectus control, BoQ/RAB estimation, tendering, payroll, subcontractor and supplier management, and material warehouse tracking.

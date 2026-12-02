@@ -232,7 +232,7 @@ export const projects: Project[] = [
     title: "Curva-S",
     category: "Construction ERP",
     accent: "purple",
-    year: "2023",
+    year: "2026",
     role: "Backend Lead, team of 7+",
     tagline:
       "An ERP-style platform that keeps big, segmented construction projects from drifting off the rails.",
