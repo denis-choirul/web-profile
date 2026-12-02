@@ -1,4 +1,4 @@
-import type { Accent } from "@/app/data/projects";
+import { getProject, type Project } from "@/app/data/projects";
 
 export type Screenshot = {
   /** path under /public, e.g. "/portfolio/zelio/home.png" */
@@ -12,15 +12,9 @@ export type Screenshot = {
  * A case study for the printable PDF portfolio (/portfolio). Richer than a
  * Project card: problem, approach, and highlights, laid out one A4 page each.
  */
-export type CaseStudy = {
+type CaseStudyBody = {
   slug: string;
-  title: string;
-  category: string;
-  accent: Accent;
-  year: string;
-  role: string;
   status?: string;
-  url?: string;
   tagline: string;
   problem: string;
   solution: string;
@@ -33,16 +27,14 @@ export type CaseStudy = {
   screenshots: Screenshot[];
 };
 
-export const caseStudies: CaseStudy[] = [
+/** Name, category, accent, year, role and URL come from `projects`, so each is written once. */
+export type CaseStudy = CaseStudyBody &
+  Pick<Project, "title" | "category" | "accent" | "year" | "role" | "url">;
+
+const bodies: CaseStudyBody[] = [
   {
     slug: "zelio",
-    title: "Zelio",
-    category: "Privacy-first Web App",
-    accent: "teal",
-    year: "2026",
-    role: "Solo: design, engineering & SEO",
     status: "Live, actively developed",
-    url: "https://zelio.ozonedigiverse.com/",
     tagline:
       "40+ image and PDF tools that run entirely in the browser. Your files never leave your device.",
     problem:
@@ -102,11 +94,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "effima",
-    title: "Effima",
-    category: "HR Management System",
-    accent: "blue",
-    year: "2026",
-    role: "Fullstack Developer, team project",
     status: "In production with the client",
     tagline:
       "One HR platform for the whole employee lifecycle: hiring, attendance, approvals, payroll, and training.",
@@ -148,11 +135,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "bayarinaja",
-    title: "Bayarinaja",
-    category: "Point of Sale for F&B",
-    accent: "green",
-    year: "2026",
-    role: "Fullstack Developer (web + APIs), team project",
     tagline:
       "One web back office for every outlet of a cafe or restaurant, fed by Android cashier phones that keep selling offline.",
     problem:
@@ -213,11 +195,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "curva-s",
-    title: "Curva-S",
-    category: "Construction ERP",
-    accent: "purple",
-    year: "2026",
-    role: "Backend Lead, team of 7+",
     status: "Completed",
     tagline:
       "An ERP for construction companies, from the first prospect to the final invoice, tracked against the S-curve.",
@@ -300,11 +277,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "paketur",
-    title: "Paketur",
-    category: "Tour Marketplace",
-    accent: "yellow",
-    year: "2025",
-    role: "Backend Developer, remote",
     status: "Live",
     tagline:
       "A two-sided marketplace where tour agencies publish trips and travelers search, book, and pay in-app.",
@@ -348,3 +320,10 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
 ];
+
+export const caseStudies: CaseStudy[] = bodies.map((body) => {
+  const project = getProject(body.slug);
+  if (!project) throw new Error(`Case study "${body.slug}" has no entry in projects.ts`);
+  const { title, category, accent, year, role, url } = project;
+  return { ...body, title, category, accent, year, role, url };
+});

@@ -105,7 +105,7 @@ export const projects: Project[] = [
     category: "HR Management System",
     accent: "blue",
     year: "2026",
-    role: "Fullstack Developer",
+    role: "Fullstack Developer, team project",
     tagline:
       "One HR platform for the whole employee lifecycle: hiring, attendance, approvals, payroll, and training.",
     summary: "Attendance, payroll, approvals, and hiring for HR teams",
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     category: "Construction ERP",
     accent: "purple",
     year: "2023",
-    role: "Backend Lead",
+    role: "Backend Lead, team of 7+",
     tagline:
       "An ERP-style platform that keeps big, segmented construction projects from drifting off the rails.",
     summary: "Run construction projects from tender to billing on one S-curve",
@@ -292,7 +292,7 @@ export const projects: Project[] = [
     category: "Tour Marketplace",
     accent: "yellow",
     year: "2025",
-    role: "Backend",
+    role: "Backend Developer, remote",
     tagline:
       "A marketplace connecting tour agencies with travelers, payments included.",
     summary: "Marketplace for booking tours with local agencies",
