@@ -1,6 +1,6 @@
 import { cn } from "@/app/lib/cn";
 
-/** Dark pine-green pill used for little status/labels (à la reference). */
+/** Dark pine-green pill for short status labels. */
 export function StatusPill({
   children,
   className,

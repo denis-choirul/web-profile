@@ -9,7 +9,6 @@ import { HomeExperience } from "@/app/components/home-experience";
 export default function Home() {
   return (
     <>
-      {/* Hero */}
       <section>
         <Container className="py-24 text-center sm:py-32">
           <Reveal>
@@ -69,7 +68,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Work experience */}
       <Container className="py-12 sm:py-16">
         <Reveal>
           <SectionHeading size="sm">Experience</SectionHeading>
@@ -85,7 +83,6 @@ export default function Home() {
         </Reveal>
       </Container>
 
-      {/* Tech stack */}
       <Container className="py-12 sm:py-16">
         <Reveal>
           <SectionHeading size="sm">Tech Stack</SectionHeading>
@@ -98,7 +95,6 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* Closing CTA */}
       <Container className="py-12 sm:py-20">
         <Reveal>
           <div className="overflow-hidden rounded-[var(--radius-card)] bg-ink px-8 py-14 text-center sm:px-12 sm:py-20">

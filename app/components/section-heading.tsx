@@ -1,6 +1,5 @@
 import { cn } from "@/app/lib/cn";
 
-/** Big display heading used for section titles. */
 export function SectionHeading({
   children,
   className,

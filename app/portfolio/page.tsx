@@ -169,7 +169,6 @@ function ZelioDiagram() {
         </marker>
       </defs>
       <g fontFamily="var(--font-inter)" fill="var(--ink)">
-        {/* device boundary */}
         <rect
           x="4"
           y="4"
@@ -231,7 +230,6 @@ function ZelioDiagram() {
           <path d="M66 88V112" markerEnd="url(#arrow)" />
         </g>
 
-        {/* server side */}
         <rect x="408" y="40" width="108" height="62" rx="8" className={box} />
         <text x="462" y="62" fontSize="11" fontWeight="700" textAnchor="middle">
           Vercel edge
@@ -463,7 +461,6 @@ function CaseStudySheet({ study, page }: { study: CaseStudy; page: number }) {
   const { Diagram, caption } = diagrams[study.slug] ?? {};
   return (
     <Sheet>
-      {/* header */}
       <div
         className="-mx-[16mm] -mt-[14mm] px-[16mm] pb-[7mm] pt-[11mm]"
         style={{ backgroundColor: accentVar[study.accent] }}
@@ -506,7 +503,6 @@ function CaseStudySheet({ study, page }: { study: CaseStudy; page: number }) {
         </dl>
       </div>
 
-      {/* problem / solution */}
       <div className="mt-[6mm] grid grid-cols-2 gap-[8mm]">
         <div>
           <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-text-muted">
@@ -526,7 +522,6 @@ function CaseStudySheet({ study, page }: { study: CaseStudy; page: number }) {
         </div>
       </div>
 
-      {/* stats */}
       <div className="mt-[5mm] grid grid-cols-3 divide-x divide-ink/10 border-y border-ink/10">
         {study.stats.map((s) => (
           <div key={s.label} className="px-4 py-3 first:pl-0">
@@ -559,7 +554,6 @@ function CaseStudySheet({ study, page }: { study: CaseStudy; page: number }) {
         )
       )}
 
-      {/* highlights */}
       <h3 className="mt-[5mm] text-[10px] font-semibold uppercase tracking-[0.18em] text-text-muted">
         Engineering highlights
       </h3>

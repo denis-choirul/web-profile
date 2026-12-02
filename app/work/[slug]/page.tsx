@@ -61,7 +61,6 @@ export default async function ProjectPage({
       {/* One column, one width: text and images share the same left/right
           edges. Long paragraphs cap their line length but stay left-aligned. */}
       <div className="mx-auto max-w-4xl">
-        {/* Header */}
         <div>
           <Link
             href="/#work"
@@ -117,7 +116,6 @@ export default async function ProjectPage({
         )}
 
         <div>
-          {/* Numbers */}
           {study && (
             <Reveal>
               <div className="mt-14 grid gap-6 sm:grid-cols-3">
@@ -135,7 +133,6 @@ export default async function ProjectPage({
             </Reveal>
           )}
 
-          {/* Story */}
           {study ? (
             <Reveal>
               <div className="mt-14 grid gap-10 sm:grid-cols-2">
@@ -168,7 +165,6 @@ export default async function ProjectPage({
             </Reveal>
           )}
 
-          {/* Highlights, or what I did */}
           {study ? (
             <Reveal>
               <h2 className="mt-16 font-display text-2xl font-bold text-ink">
@@ -215,7 +211,6 @@ export default async function ProjectPage({
           )}
         </div>
 
-        {/* Gallery */}
         {(desktop.length > 0 || mobile.length > 0) && (
           <section className="mt-20">
             <Reveal>
@@ -271,7 +266,6 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {/* Previous / next project, and the way back to the list */}
         <nav aria-label="More projects" className="mt-20 border-t border-ink/10 pt-8">
           <div className="grid grid-cols-2 gap-6">
             <ProjectLink project={prev} direction="prev" />

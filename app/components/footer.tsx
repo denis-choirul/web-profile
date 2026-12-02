@@ -10,7 +10,7 @@ const socials = [
 ];
 
 function Ruler() {
-  // a row of tick marks with a green dot in the middle, like the reference
+  // a row of tick marks with a green dot in the middle
   return (
     <div className="relative mt-16 flex items-end justify-center gap-[6px] opacity-70">
       {Array.from({ length: 41 }).map((_, i) => {
@@ -50,7 +50,6 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
-            {/* Contact */}
             <div>
               <p className="font-display text-base font-semibold text-ink">
                 Contact
@@ -83,7 +82,6 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Social */}
             <div>
               <p className="font-display text-base font-semibold text-ink">
                 Social

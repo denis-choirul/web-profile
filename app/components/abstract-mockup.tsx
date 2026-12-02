@@ -1,9 +1,6 @@
 import { accentVar, type Accent } from "@/app/data/projects";
 
-/**
- * Placeholder "product shot": a stylized app/browser window on the project's
- * accent color. Swap for real screenshots later (see SITE-PLAN.md).
- */
+/** Placeholder "product shot": a stylized app window in the project's accent color. */
 export function AbstractMockup({
   accent,
   seed = 0,
@@ -20,16 +17,13 @@ export function AbstractMockup({
       className="relative aspect-[4/3] w-full overflow-hidden"
       style={{ backgroundColor: color }}
     >
-      {/* floating window */}
       <div className="absolute inset-x-6 top-7 bottom-0 rounded-t-xl bg-white/95 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.35)]">
-        {/* window chrome */}
         <div className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2.5">
           <span className="size-2 rounded-full bg-black/15" />
           <span className="size-2 rounded-full bg-black/15" />
           <span className="size-2 rounded-full bg-black/15" />
         </div>
 
-        {/* body */}
         <div className="flex h-full gap-3 p-3">
           {variant !== 2 && (
             <div className="flex w-1/4 flex-col gap-2">

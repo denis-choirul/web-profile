@@ -72,7 +72,6 @@ export function TerminalMockup({
 
   return (
     <div className="overflow-hidden rounded-t-xl bg-[#1b1a27] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.55)] ring-1 ring-black/20">
-      {/* terminal chrome */}
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2.5">
         <span className="size-2 rounded-full bg-white/20" />
         <span className="size-2 rounded-full bg-white/20" />

@@ -40,7 +40,6 @@ export default function AboutPage() {
     <Container>
       {/* Narrower than other pages, but left-aligned to the same gutter. */}
       <div className="mx-auto max-w-2xl">
-        {/* Hero */}
         <section className="pt-16 pb-6 sm:pt-24 sm:pb-8">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wider text-text-muted">
@@ -89,7 +88,6 @@ export default function AboutPage() {
           </Reveal>
         </section>
 
-        {/* Stats */}
         <Reveal>
           <div className="grid grid-cols-3 gap-4 py-6 text-center sm:gap-6 sm:py-8">
             {stats.map((s) => (
@@ -106,7 +104,6 @@ export default function AboutPage() {
           </div>
         </Reveal>
 
-        {/* Education */}
         <section className="py-12 sm:py-16">
           <Reveal>
             <SectionHeading size="sm">Education</SectionHeading>

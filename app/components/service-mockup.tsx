@@ -185,7 +185,6 @@ function Frontend({ color, soft }: { color: string; soft: string }) {
   const bars = [45, 60, 40, 80, 55, 90, 70];
   return (
     <Window label="dashboard">
-      {/* top bar */}
       <div className="mb-2.5 flex items-center gap-2">
         <span className="size-2.5 rounded-full" style={{ backgroundColor: color }} />
         <span className="h-1.5 w-8 rounded bg-black/10" />
@@ -203,7 +202,6 @@ function Frontend({ color, soft }: { color: string; soft: string }) {
       </div>
 
       <div className="flex gap-3">
-        {/* sidebar */}
         <div className="flex w-9 shrink-0 flex-col gap-1.5">
           <span className="h-1.5 rounded" style={{ backgroundColor: color }} />
           <span className="h-1.5 w-4/5 rounded bg-black/10" />
@@ -212,9 +210,7 @@ function Frontend({ color, soft }: { color: string; soft: string }) {
           <span className="h-1.5 w-2/3 rounded bg-black/10" />
         </div>
 
-        {/* main */}
         <div className="flex flex-1 flex-col gap-2.5">
-          {/* stat cards */}
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-md bg-black/[0.04] px-2 py-1.5">
               <span className="font-display text-base font-bold leading-none text-black/70">

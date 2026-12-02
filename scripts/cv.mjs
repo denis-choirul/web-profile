@@ -43,12 +43,11 @@ async function get(path) {
   return res;
 }
 
-// 1. Markdown
 const md = await (await get("/resume.md")).text();
 writeFileSync(MD_OUT, md);
 console.log(`✓ ${MD_OUT}`);
 
-// 2. ATS check on the live PDF (needs poppler-utils: pdftotext, pdfinfo)
+// ATS check on the live PDF (needs poppler-utils: pdftotext, pdfinfo)
 if (!has("pdftotext")) {
   console.warn("! pdftotext not installed, skipped the PDF ATS check.");
   process.exit(0);
