@@ -94,64 +94,6 @@ body {
   letter-spacing: -0.025em;
 }
 
-/* ERD relation flow: a dash travels along each line while a card is hovered. */
-@keyframes erd-flow {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.erd-flow-line {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.group:hover .erd-flow-line {
-  opacity: 1;
-  animation: erd-flow 1.3s linear infinite;
-}
-
-/* Tech-stack marquee: a monochrome ticker that scrolls on a loop (the track is
-   duplicated, so -50% lands exactly on a repeat). Pauses on hover. */
-@keyframes tech-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.tech-marquee {
-  animation: tech-marquee 36s linear infinite;
-}
-
-/* second row runs the same loop the other way */
-.tech-marquee--reverse {
-  animation-direction: reverse;
-}
-
-.tech-marquee-mask:hover .tech-marquee {
-  animation-play-state: paused;
-}
-
-.tech-marquee-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
