@@ -4,8 +4,8 @@
  * -> public/work/<slug>.png. Point the project's `thumbnail` field in
  * app/data/projects.ts at "/work/<slug>.png".
  *
- *   pnpm thumbnails          render all
- *   pnpm thumbnails zelio    render one
+ *   bun run thumbnails          render all
+ *   bun run thumbnails zelio    render one
  *
  * Needs Chrome/Chromium (override with CHROME=/path). No dev server needed:
  * each thumbnail is a self-contained HTML page with its own assets.
@@ -60,7 +60,7 @@ for (const slug of slugs) {
 }
 
 // next/image caches optimized images by URL, so a re-rendered thumbnail with
-// the same filename would keep showing the old one in `pnpm dev`.
+// the same filename would keep showing the old one in `bun run dev`.
 for (const dir of [".next/dev/cache/images", ".next/cache/images"]) {
   rmSync(resolve(dir), { recursive: true, force: true });
 }

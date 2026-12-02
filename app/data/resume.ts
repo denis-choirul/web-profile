@@ -5,7 +5,7 @@
  * Rendered three ways, all ATS-friendly:
  *   /resume      HTML page
  *   /resume.pdf  PDF download, rendered on each request (react-pdf)
- *   /resume.md   Markdown; `pnpm cv` saves it to Denis_Choirul_Ramadhani_CV.md
+ *   /resume.md   Markdown; `bun run cv` saves it to Denis_Choirul_Ramadhani_CV.md
  * Never edit the .md by hand.
  */
 import { site } from "@/app/data/site";

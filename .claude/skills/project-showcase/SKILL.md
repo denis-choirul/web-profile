@@ -44,8 +44,8 @@ Copy the shape of `captures/zelio.json`. Each shot is a page plus optional
 file and press the button, fill the form, scroll to the result.
 
 ```bash
-pnpm capture <slug>               # all shots, then .captures/<slug>-contact.jpg
-pnpm capture <slug> <shot-name>   # redo one shot
+bun run capture <slug>               # all shots, then .captures/<slug>-contact.jpg
+bun run capture <slug> <shot-name>   # redo one shot
 ```
 
 Review **only** `.captures/<slug>-contact.jpg` (one low-res image of every
@@ -65,7 +65,7 @@ restyle it with the project's brand: background color, logo, font
 (`fonts/`, open license only), tagline, and which screens sit in the frames.
 
 ```bash
-pnpm thumbnails <slug>    # -> public/work/<slug>.png, clears the dev image cache
+bun run thumbnails <slug>    # -> public/work/<slug>.png, clears the dev image cache
 ```
 
 The card shows the thumbnail at about 470px wide, so text in the 1600px
@@ -88,22 +88,22 @@ approach, and highlights to the detail page automatically.
 ### 6. Verify
 
 ```bash
-npx tsc --noEmit && pnpm lint
-pnpm capture --url http://localhost:3000/ --out .captures/review-home.jpg --full
-pnpm capture --url http://localhost:3000/work/<slug> --out .captures/review-<slug>.jpg --full
+bunx tsc --noEmit && bun run lint
+bun run capture --url http://localhost:3000/ --out .captures/review-home.jpg --full
+bun run capture --url http://localhost:3000/work/<slug> --out .captures/review-<slug>.jpg --full
 ```
 
 Check: the card reads clearly at card size; the thumbnail is not stale (if it
-is, `pnpm thumbnails <slug>` again: it clears the cache); detail page text and
+is, `bun run thumbnails <slug>` again: it clears the cache); detail page text and
 images share the same edges. If the project is in the CV (`resume` field), run
-`pnpm cv`.
+`bun run cv`.
 
 ## Common Mistakes
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| A black "N" circle in the corner of screenshots | Next.js dev indicator | `pnpm capture` removes it; for other frameworks add a `remove` step for their overlay |
-| Card still shows the old thumbnail | next/image caches by URL | `pnpm thumbnails` clears it; reload the page |
+| A black "N" circle in the corner of screenshots | Next.js dev indicator | `bun run capture` removes it; for other frameworks add a `remove` step for their overlay |
+| Card still shows the old thumbnail | next/image caches by URL | `bun run thumbnails` clears it; reload the page |
 | Heading cut off at the top of a shot | Sticky header covers it | Raise `offset` on `scrollTo` (130 to 150 works for most) |
 | Screens look empty and dull | Captured the initial state | Add `upload` + `click`, or `fill`, so the tool shows a result |
 | Thumbnail text unreadable on the card | Sized for 1600px, not for 470px | Wordmark around 90px, tagline around 44px |

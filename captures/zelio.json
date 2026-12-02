@@ -1,6 +1,6 @@
 {
   "project": "/path/to/app",
-  "start": "pnpm dev --port 3100",
+  "start": "bun run dev --port 3100",
   "baseUrl": "http://localhost:3100/en",
   "shots": [
     {

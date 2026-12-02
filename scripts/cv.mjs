@@ -7,7 +7,7 @@
  *      section, in order, with no hyphen-split words. The PDF itself is
  *      rendered on request, so nothing is written for it.
  *
- * Needs the site running (`pnpm dev`). Override with CV_BASE_URL.
+ * Needs the site running (`bun run dev`). Override with CV_BASE_URL.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -37,7 +37,7 @@ async function get(path) {
   try {
     res = await fetch(`${BASE}${path}`);
   } catch {
-    fail(`Can't reach ${BASE}. Start the site first: pnpm dev`);
+    fail(`Can't reach ${BASE}. Start the site first: bun run dev`);
   }
   if (!res.ok) fail(`${BASE}${path} returned ${res.status}`);
   return res;

@@ -3,9 +3,9 @@
  * Capture screenshots of a running app with headless Chrome (DevTools
  * protocol, no extra dependencies).
  *
- *   pnpm capture zelio                 every shot in captures/zelio.json
- *   pnpm capture zelio d-home m-rmbg   only these shots (by name)
- *   pnpm capture --url <url> --out <file> [--mobile] [--full] [--hires]
+ *   bun run capture zelio                 every shot in captures/zelio.json
+ *   bun run capture zelio d-home m-rmbg   only these shots (by name)
+ *   bun run capture --url <url> --out <file> [--mobile] [--full] [--hires]
  *                                      one-off shot, e.g. to review a page of
  *                                      this site (--full = whole page). 1x
  *                                      pixels unless --hires, to keep review
@@ -13,7 +13,7 @@
  *
  * Config (captures/<slug>.json):
  *   {
- *     "project": "/path/to/app", "start": "pnpm dev --port 3100",  // notes for humans
+ *     "project": "/path/to/app", "start": "bun run dev --port 3100",  // notes for humans
  *     "baseUrl": "http://localhost:3100/en",
  *     "shots": [
  *       {
@@ -230,7 +230,7 @@ try {
       scale: args.includes("--hires") ? undefined : 1,
     });
   } else {
-    const slug = args[0] ?? fail("usage: pnpm capture <slug> [shot names...]");
+    const slug = args[0] ?? fail("usage: bun run capture <slug> [shot names...]");
     const file = resolve(`captures/${slug}.json`);
     if (!existsSync(file)) fail(`No config at captures/${slug}.json`);
     const config = JSON.parse(readFileSync(file, "utf8"));
